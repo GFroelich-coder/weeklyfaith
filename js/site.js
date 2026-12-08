@@ -386,7 +386,7 @@
     var upcomingMount = document.querySelector("[data-mount='upcoming-weeks']");
     if (upcomingMount) renderWeekLinks(upcomingMount, later.slice(0, 2), "No later weeks are posted yet.");
     var pastMount = document.querySelector("[data-mount='past-weeks']");
-    if (pastMount) renderWeekLinks(pastMount, earlier, "No earlier weeks yet.");
+    if (pastMount) renderWeekLinks(pastMount, earlier.slice(0, 3), "No earlier weeks yet.");
   }
 
   function renderHolyDays() {
