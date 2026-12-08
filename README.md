@@ -110,8 +110,13 @@ Do not put a real parish or diocese name in the repo while this site is the inde
 
 - Do not name a parish, a diocese, or a parish website.
 - Do not paste Scripture. Cite the passage and summarize it in your own words.
-- Keep the footer disclaimer on every page. It states that Weekly Faith is independent, points to bible.usccb.org for the full readings, and names the Catechism of the Catholic Church.
+- Keep the footer disclaimer on every page. It states that Weekly Faith is independent, points to bible.usccb.org for the full readings, and names the Catechism of the Catholic Church. The privacy line next to it names GoatCounter.
+- Keep the GoatCounter count script just before `</body>`. `template/week.html` already has it, so a new week does too.
 - Keep the tone plain enough to read out loud in a group.
+
+## Page views
+
+Page views are counted with [GoatCounter](https://www.goatcounter.com/) at `weeklyfaithmen.goatcounter.com`. The script lives in the footer area of every HTML page and in `template/week.html`, immediately before `</body>`. The short privacy note sits in that same footer, beside the disclaimer.
 
 ## Publish
 
