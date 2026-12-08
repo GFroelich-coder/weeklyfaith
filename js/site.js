@@ -282,7 +282,6 @@
       } else {
         featured.forEach(function (item) {
           var week = item.week;
-          var group = groupById(week.group);
           var card = document.createElement("article");
           card.className = "feature accent-" + (week.accent || "violet");
 
@@ -299,7 +298,7 @@
 
           var line = document.createElement("p");
           line.className = "feature-line";
-          line.textContent = [week.sunday, week.lectionaryYear ? "Year " + week.lectionaryYear : "", group ? group.name : ""]
+          line.textContent = [week.sunday, week.lectionaryYear ? "Year " + week.lectionaryYear : ""]
             .filter(Boolean)
             .join(" · ");
 
@@ -318,11 +317,6 @@
             card.append(readings);
           }
 
-          var link = document.createElement("a");
-          link.className = "btn";
-          link.href = hrefFromRoot(week.path);
-          link.textContent = "Open this week's page";
-          card.append(link);
           weekMount.append(card);
         });
       }

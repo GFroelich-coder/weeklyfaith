@@ -157,6 +157,8 @@ a { color: var(--accent); }
 
 .page-intro { padding: 1.35rem 0 0.25rem; }
 .lede { font-size: 1.15rem; }
+.intro-action { margin: 1.15rem 0 0.15rem; }
+.intro-action .btn { width: 100%; }
 
 .eyebrow,
 .kicker,
@@ -666,7 +668,8 @@ a.btn-ghost:hover {
 }
 
 @media (min-width: 700px) {
-  .feature .btn { width: auto; }
+  .feature .btn,
+  .intro-action .btn { width: auto; }
   .group-grid { grid-template-columns: 1fr 1fr; }
   .week-hero,
   .feature,
