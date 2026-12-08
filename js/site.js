@@ -251,12 +251,87 @@
     mount.append(ul);
   }
 
+  function renderHolyDays() {
+    var mount = document.querySelector("[data-mount='holy-days']");
+    if (!mount) return;
+    var catalog = window.WEEKLY_FAITH_HOLY_DAYS;
+    var days = catalog && catalog.days ? catalog.days : [];
+    var windowDays = catalog && catalog.windowDays ? catalog.windowDays : 45;
+    var now = new Date();
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var end = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    end.setDate(end.getDate() + windowDays);
+    var startIso = toISO(start);
+    var endIso = toISO(end);
+    var visible = days.filter(function (day) {
+      return day && day.date >= startIso && day.date <= endIso && day.title;
+    }).sort(function (a, b) {
+      if (a.date < b.date) return -1;
+      if (a.date > b.date) return 1;
+      return 0;
+    });
+
+    mount.replaceChildren();
+    var note = document.createElement("p");
+    note.className = "section-note";
+    note.textContent = "From today through the next " + windowDays + " days.";
+    mount.append(note);
+
+    if (!visible.length) {
+      var empty = document.createElement("p");
+      empty.className = "quiet";
+      empty.textContent = "No feast or holy day in this stretch.";
+      mount.append(empty);
+      return;
+    }
+
+    var list = document.createElement("ol");
+    list.className = "holy-days";
+    visible.forEach(function (day) {
+      var date = new Date(Number(day.date.slice(0, 4)), Number(day.date.slice(5, 7)) - 1, Number(day.date.slice(8, 10)));
+      var item = document.createElement("li");
+      if (day.date === startIso) {
+        item.className = "is-current";
+        item.setAttribute("aria-current", "date");
+      }
+      var when = document.createElement("p");
+      when.className = "holy-date";
+      when.textContent = date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      var body = document.createElement("div");
+      var title = document.createElement("p");
+      title.className = "holy-title";
+      title.textContent = day.title;
+      var detail = document.createElement("p");
+      detail.className = "holy-detail";
+      var weekday = date.toLocaleDateString("en-US", { weekday: "long" });
+      detail.textContent = day.note ? weekday + " · " + day.note : weekday;
+      body.append(title, detail);
+      if (day.obligation) {
+        var badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = "Holy Day of Obligation";
+        body.append(badge);
+      }
+      item.append(when, body);
+      list.append(item);
+    });
+    mount.append(list);
+
+    visible.forEach(function (day) {
+      if (!day.extra) return;
+      var extra = document.createElement("p");
+      extra.textContent = day.extra;
+      mount.append(extra);
+    });
+  }
+
   function renderHome() {
     var weekMount = document.querySelector("[data-mount='this-week']");
     var groupMount = document.querySelector("[data-mount='groups']");
     var archiveMount = document.querySelector("[data-mount='archive']");
     var groupWeeksMount = document.querySelector("[data-mount='group-weeks']");
-    if (!weekMount && !groupMount && !archiveMount && !groupWeeksMount) return;
+    var holyMount = document.querySelector("[data-mount='holy-days']");
+    if (!weekMount && !groupMount && !archiveMount && !groupWeeksMount && !holyMount) return;
 
     renderChurchPicker();
 
@@ -403,6 +478,7 @@
     }
 
     renderGroupWeeks();
+    renderHolyDays();
   }
 
   renderHome();

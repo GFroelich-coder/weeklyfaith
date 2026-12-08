@@ -2,7 +2,7 @@
 
 Free, independent Catholic pages for the Sunday Mass readings, published at [weeklyfaith.org](https://weeklyfaith.org). Maintained by Gregg Froelich.
 
-Each week there is a fresh page on the coming Sunday: short summaries in plain words, talking points for faith, family, and work, a note on how the readings connect, one challenge, a tap-to-answer trivia game, and upcoming holy days. Anyone can follow it. The site names no parish and no diocese.
+Each week there is a fresh page on the coming Sunday: short summaries in plain words, talking points for faith, family, and work, a note on how the readings connect, one challenge, and a tap-to-answer trivia game. Holy days and feasts for the next 45 days are listed on the home page and the Men's Group page. Anyone can follow it. The site names no parish and no diocese.
 
 The site is plain HTML, CSS, and JavaScript, with no build step. GitHub Pages serves the root of `main`. `CNAME` sets the apex domain `weeklyfaith.org` (`www.weeklyfaith.org` is a DNS alias). `.nojekyll` tells GitHub Pages to publish the files as they are.
 
@@ -12,6 +12,7 @@ The site is plain HTML, CSS, and JavaScript, with no build step. GitHub Pages se
 | --- | --- |
 | `index.html` | Home page. The welcome and the this-week card stay put. The card is filled from `js/data.js`. A link goes to the Men's Group page. |
 | `js/data.js` | Groups, weeks, and an empty `churches` list for a later church picker. |
+| `js/holydays.js` | Holy days and feasts. The home page and the Men's Group page show today through the next 45 days. |
 | `css/site.css` | Shared styles. Accent color follows `data-accent` on `<body>`. |
 | `js/trivia.js` | The trivia game. It reads the JSON block on the week page. |
 | `mens/index.html` | Men's Group page. Lists that group's weekly pages from `js/data.js`, newest first. |
@@ -24,8 +25,8 @@ The site is plain HTML, CSS, and JavaScript, with no build step. GitHub Pages se
    Example: `mens/2026-12-20/index.html`.
    Keep the page two folders below the site root so the asset links resolve. The template uses `__ROOT__` for that (`../..`).
 2. Search the copy for `__` and replace every token. Then delete the template banner and the `noindex` meta tag.
-3. Write summaries in your own words. Cite the readings. Do not paste the Scripture text. Link the USCCB page for that Sunday (the date is in the URL, like `https://bible.usccb.org/bible/readings/122026.cfm`).
-4. If the Sunday has a traditional name (Gaudete, Laetare, and others), keep "About this Sunday's name" and explain it in a short paragraph. If it does not, delete that section and its link in the on-this-page nav.
+3. Write summaries in your own words. Cite the readings. Do not paste the Scripture text. The link between the readings intro and the citation boxes should read "Read the full readings at USCCB" and point at that Sunday's USCCB page (the date is in the URL, like `https://bible.usccb.org/bible/readings/122026.cfm`).
+4. If the Sunday has a traditional name (Gaudete, Laetare, and others), keep the "About this Sunday's name" block in the hero. It is expanded by default, and the button collapses it. If the Sunday has no traditional name, delete that block and the Name link in the on-this-page nav. Do not add a holy-days section to the week page.
 5. Set `data-accent` to the liturgical color:
    - `violet` — Advent
    - `rose` — Gaudete Sunday or Laetare Sunday
@@ -59,6 +60,21 @@ The home page treats the coming Sunday (or today, when today is Sunday) as "this
 Optional: update the `<noscript>` link in `index.html` so a browser with JavaScript turned off still reaches the newest page.
 
 8. Add the new URL to `sitemap.xml`.
+
+## Add a holy day
+
+Add one object to the `days` array in `js/holydays.js`:
+
+```js
+{
+  date: "2027-02-10",
+  title: "Ash Wednesday",
+  note: "Lent begins. Not a Holy Day of Obligation",
+  obligation: false
+}
+```
+
+`date` is `YYYY-MM-DD`. Set `obligation` to `true` only for a US Holy Day of Obligation. The home page and the Men's Group page list entries from today through `windowDays` (45). You do not copy the list onto those pages. Check the date against the USCCB liturgical calendar before you add it.
 
 ## Add a new group
 

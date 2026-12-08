@@ -8,7 +8,8 @@
   Search for __ and replace every token. Tokens are listed in README.md.
 
   DELETE the noindex meta and the template banner on a real week page.
-  If this Sunday has no traditional name, delete the whole section id="sunday-name".
+  If this Sunday has no traditional name, delete the about-sunday block in the hero and the Name link in the on-this-page nav.
+  Holy days are not on the week page. Add them in js/holydays.js.
 
   Do not paste full Scripture text. Use citations and short summaries in your own words.
   Do not name a parish, diocese, or parish website.
@@ -22,7 +23,7 @@
   <!-- DELETE this meta on a real week page -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#4a276c">
-  <meta name="author" content="Gregg Froelich">
+  <meta name="author" content="weeklyfaith.org">
   <title>__TITLE__ (__DATE_LONG__) · __GROUP_NAME__ · Weekly Faith</title>
   <meta name="description" content="__DESCRIPTION__">
   <link rel="canonical" href="https://weeklyfaith.org/__GROUP_SLUG__/__DATE_ISO__/">
@@ -80,11 +81,17 @@
         <p class="kicker">__GROUP_NAME__</p>
         <h1>__TITLE__</h1>
         <p class="lede">__DATE_LONG__ · __SUNDAY__ · Lectionary Year __YEAR__</p>
-        <p>__WHO_IT_IS_FOR__</p>
         <ul class="chips">
           <li class="chip">__CHIP_1__</li>
           <li class="chip">Year __YEAR__</li>
         </ul>
+        <!-- DELETE this about-sunday block, and the Name link below, when the Sunday has no traditional name. -->
+        <div class="about-sunday" id="sunday-name">
+          <button type="button" class="about-toggle" data-about-toggle aria-expanded="true" aria-controls="sunday-name-text">About this Sunday's name: __TRADITIONAL_NAME__</button>
+          <div class="about-panel" id="sunday-name-text">
+            <p>__NAME_EXPLANATION__</p>
+          </div>
+        </div>
       </header>
 
       <nav class="toc" aria-label="On this page">
@@ -97,18 +104,12 @@
         <a href="#connections">Connection</a>
         <a href="#challenge">Challenge</a>
         <a href="#trivia">Trivia</a>
-        <a href="#holy-days">Holy days</a>
       </nav>
-
-      <!-- DELETE this whole section when the Sunday has no traditional name. -->
-      <section id="sunday-name" aria-labelledby="sunday-name-heading">
-        <h2 id="sunday-name-heading">About this Sunday's name: __TRADITIONAL_NAME__</h2>
-        <p>__NAME_EXPLANATION__</p>
-      </section>
 
       <section id="readings" aria-labelledby="readings-heading">
         <h2 id="readings-heading">This Sunday's readings</h2>
         <p>__READINGS_INTRO__</p>
+        <p class="readings-source"><a href="__USCCB_URL__" rel="noopener noreferrer" target="_blank">Read the full readings at USCCB <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
         <dl class="readings">
           <div>
             <dt>First reading</dt>
@@ -127,15 +128,6 @@
             <dd>__GOSPEL_CITE__</dd>
           </div>
         </dl>
-        <ul class="link-cards">
-          <li>
-            <a class="link-card" href="__USCCB_URL__" rel="noopener noreferrer" target="_blank">
-              <span class="link-kicker">USCCB Daily Readings</span>
-              <span class="link-title">Read the full readings for __DATE_HUMAN__</span>
-              <span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-        </ul>
       </section>
 
       <section id="first-reading" aria-labelledby="first-reading-heading">
@@ -207,20 +199,6 @@
         </script>
       </section>
 
-      <section id="holy-days" aria-labelledby="holy-days-heading">
-        <h2 id="holy-days-heading">Upcoming holy days</h2>
-        <p class="section-note">__HOLY_DAY_RANGE__</p>
-        <ol class="holy-days">
-          <li class="is-current" aria-current="date">
-            <p class="holy-date">__SHORT_DATE__</p>
-            <div>
-              <p class="holy-title">__SUNDAY__</p>
-              <p class="holy-detail">Sunday · The readings on this page</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
       <section id="links" aria-labelledby="links-heading">
         <h2 id="links-heading">Links</h2>
         <p>__LINKS_INTRO__</p>
@@ -242,10 +220,11 @@
   <footer class="site-footer">
     <div class="wrap">
       <p class="disclaimer">Weekly Faith is an independent resource and is not an official ministry of, or endorsed by, any parish or diocese. Readings are referenced by citation; full texts at <a href="https://bible.usccb.org" rel="noopener noreferrer" target="_blank">bible.usccb.org<span class="visually-hidden"> (opens in a new tab)</span></a>. Faithful to the teaching of the Catholic Church (<a href="https://www.vatican.va/archive/ENG0015/_INDEX.HTM" rel="noopener noreferrer" target="_blank">Catechism of the Catholic Church<span class="visually-hidden"> (opens in a new tab)</span></a>).</p>
-      <p class="copyright">© 2026 Gregg Froelich</p>
+      <p class="copyright">© 2026 weeklyfaith.org</p>
     </div>
   </footer>
 
   <script src="__ROOT__/js/trivia.js"></script>
+  <script src="__ROOT__/js/about.js"></script>
 </body>
 </html>
