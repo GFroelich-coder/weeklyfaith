@@ -77,6 +77,33 @@
     return d;
   }
 
+  function parseISODate(iso) {
+    var parts = String(iso).split("-");
+    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  }
+
+  /* Calendar date in America/Chicago. Monday 00:00 there starts the new week. */
+  function chicagoTodayISO() {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+    var map = {};
+    parts.forEach(function (part) { map[part.type] = part.value; });
+    if (!map.year || !map.month || !map.day) return toISO(new Date());
+    return map.year + "-" + map.month + "-" + map.day;
+  }
+
+  /* Sunday stays that Sunday. Monday through Saturday point at the coming Sunday. */
+  function comingSundayISO(todayIso) {
+    var date = parseISODate(todayIso);
+    var delta = (7 - date.getDay()) % 7;
+    date.setDate(date.getDate() + delta);
+    return toISO(date);
+  }
+
   function toISO(date) {
     var month = String(date.getMonth() + 1);
     var day = String(date.getDate());
@@ -251,6 +278,117 @@
     mount.append(ul);
   }
 
+  function renderWeekLinks(mount, weeks, emptyText) {
+    mount.replaceChildren();
+    if (!weeks.length) {
+      var note = document.createElement("p");
+      note.className = "quiet";
+      note.textContent = emptyText;
+      mount.append(note);
+      return;
+    }
+    mount.append(weekLinkList(weeks));
+  }
+
+  /* Current Sunday, then only the next two published weeks, then history. */
+  function renderFeaturedWeek() {
+    var mount = document.querySelector("[data-mount='featured-week']");
+    if (!mount) return;
+    var groupId = mount.getAttribute("data-group");
+    var weeks = weeksToShow().filter(function (week) { return week.group === groupId; });
+    weeks.sort(function (a, b) {
+      if (a.date < b.date) return -1;
+      if (a.date > b.date) return 1;
+      return 0;
+    });
+
+    var todayIso = chicagoTodayISO();
+    var currentIso = comingSundayISO(todayIso);
+    var featured = null;
+    var i;
+    for (i = 0; i < weeks.length; i++) {
+      if (weeks[i].date === currentIso) {
+        featured = weeks[i];
+        break;
+      }
+    }
+    if (!featured) {
+      for (i = 0; i < weeks.length; i++) {
+        if (weeks[i].date >= todayIso) {
+          featured = weeks[i];
+          break;
+        }
+      }
+    }
+    if (!featured && weeks.length) featured = weeks[weeks.length - 1];
+
+    var heading = document.getElementById("featured-heading");
+    mount.replaceChildren();
+    if (!featured) {
+      if (heading) heading.textContent = "This week";
+      var empty = document.createElement("p");
+      empty.className = "quiet";
+      empty.textContent = "No pages posted yet.";
+      mount.append(empty);
+      return;
+    }
+
+    var label = "This Sunday";
+    if (featured.date > currentIso) label = "Coming up";
+    else if (featured.date < currentIso) label = "Latest page";
+    if (heading) heading.textContent = label;
+
+    var card = document.createElement("article");
+    card.className = "feature accent-" + (featured.accent || "violet");
+    var kicker = document.createElement("p");
+    kicker.className = "kicker";
+    kicker.textContent = label;
+    var title = document.createElement("h3");
+    title.textContent = featured.title;
+    var dateLine = document.createElement("p");
+    dateLine.className = "feature-date";
+    dateLine.textContent = formatLong(featured.date);
+    var line = document.createElement("p");
+    line.className = "feature-line";
+    line.textContent = [featured.sunday, featured.lectionaryYear ? "Year " + featured.lectionaryYear : ""]
+      .filter(Boolean)
+      .join(" · ");
+    card.append(kicker, title, dateLine, line);
+    if (featured.summary) {
+      var summary = document.createElement("p");
+      summary.className = "feature-summary";
+      summary.textContent = featured.summary;
+      card.append(summary);
+    }
+    if (featured.readings) {
+      var readings = document.createElement("p");
+      readings.className = "feature-readings";
+      readings.textContent = featured.readings;
+      card.append(readings);
+    }
+    var link = document.createElement("a");
+    link.className = "btn";
+    link.href = hrefFromRoot(featured.path);
+    link.textContent = "Open this week's page";
+    card.append(link);
+    mount.append(card);
+
+    var later = [];
+    var earlier = [];
+    weeks.forEach(function (week) {
+      if (week.id === featured.id) return;
+      if (week.date > featured.date) later.push(week);
+      else earlier.push(week);
+    });
+    later.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    earlier.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+
+    var upcomingMount = document.querySelector("[data-mount='upcoming-weeks']");
+    if (upcomingMount) renderWeekLinks(upcomingMount, later.slice(0, 2), "No later weeks are posted yet.");
+    var pastMount = document.querySelector("[data-mount='past-weeks']");
+    if (pastMount) renderWeekLinks(pastMount, earlier, "No earlier weeks yet.");
+  }
+
   function renderHolyDays() {
     var mount = document.querySelector("[data-mount='holy-days']");
     if (!mount) return;
@@ -331,7 +469,8 @@
     var archiveMount = document.querySelector("[data-mount='archive']");
     var groupWeeksMount = document.querySelector("[data-mount='group-weeks']");
     var holyMount = document.querySelector("[data-mount='holy-days']");
-    if (!weekMount && !groupMount && !archiveMount && !groupWeeksMount && !holyMount) return;
+    var featuredMount = document.querySelector("[data-mount='featured-week']");
+    if (!weekMount && !groupMount && !archiveMount && !groupWeeksMount && !holyMount && !featuredMount) return;
 
     renderChurchPicker();
 
@@ -478,6 +617,7 @@
     }
 
     renderGroupWeeks();
+    renderFeaturedWeek();
     renderHolyDays();
   }
 

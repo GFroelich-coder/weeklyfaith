@@ -55,7 +55,11 @@ The site is plain HTML, CSS, and JavaScript, with no build step. GitHub Pages se
 
 `date` is the Sunday, `YYYY-MM-DD`. `path` is relative to the site root and must point at that week's `index.html`. `group` must match a group `id`.
 
-The home page treats the coming Sunday (or today, when today is Sunday) as "this week." A page for that date is the highlight. The group landing page (`mens/index.html` for the Men's Group) lists that group's published weeks from `js/data.js`, newest first. You do not edit that list by hand.
+The home page treats the coming Sunday (or today, when today is Sunday) as "this week."
+
+The Men's Group page (`mens/index.html`) follows America/Chicago. At Monday 00:00 there, the current week becomes the coming Sunday. On Sunday itself, that Sunday stays current. The page features that week, then shows only the next two published weeks, then past weeks newest first. Anything further than those two ahead stays off the page until it moves into range. You do not edit those lists by hand.
+
+A weekly job adds one new week each Monday at 2:00 a.m. Chicago time. By hand or by that job, do steps 1 and 7: create `mens/YYYY-MM-DD/index.html` from the template, and add one object to `weeks` in `js/data.js`.
 
 Optional: update the `<noscript>` link in `index.html` so a browser with JavaScript turned off still reaches the newest page.
 
