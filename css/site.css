@@ -309,6 +309,52 @@ a.group-card:focus-visible { border-color: var(--accent); }
 .week-hero h1 { margin-bottom: 0.45rem; }
 .week-hero .lede { margin: 0; }
 
+.about-sunday { margin-top: 0.85rem; }
+.about-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 0.7rem 0.1rem 0.35rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.about-toggle::after {
+  content: "▾";
+  flex: none;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.about-toggle[aria-expanded="false"]::after {
+  content: "▸";
+}
+.about-panel { margin-top: 0.35rem; }
+.about-panel p:last-child { margin-bottom: 0; }
+
+.readings-source { margin: 0.85rem 0 1rem; }
+.readings-source a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  background: var(--accent-soft);
+  border-radius: 0.85rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
