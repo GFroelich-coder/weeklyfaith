@@ -212,6 +212,7 @@ a { color: var(--accent); }
 a.group-card:hover,
 a.group-card:focus-visible { border-color: var(--accent); }
 
+.group-card h2,
 .group-card h3 { margin: 0; font-size: 1.3rem; }
 .group-status { margin: 0.2rem 0 0; }
 .group-desc { margin: 0.35rem 0 0; color: var(--ink-soft); }
@@ -249,8 +250,16 @@ a.group-card:focus-visible { border-color: var(--accent); }
 .archive-list a:hover,
 .archive-list a:focus-visible { border-color: var(--accent); }
 
+.archive-list a.accent-rose,
+.archive-list a.accent-violet,
+.archive-list a.accent-green,
+.archive-list a.accent-red,
+.archive-list a.accent-gold,
+.archive-list a.accent-white { border-left: 4px solid var(--accent); }
+
 .archive-date { color: var(--ink-soft); font-size: 0.85rem; }
 .archive-title { font-size: 1.08rem; }
+.archive-line { color: var(--ink-soft); font-size: 0.92rem; }
 .archive-label { margin: 0.9rem 0 0; }
 .quiet { color: var(--ink-soft); margin: 0.2rem 0 0; }
 
