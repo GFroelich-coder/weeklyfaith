@@ -713,6 +713,34 @@ a.btn-ghost:hover {
   border: 0;
 }
 
+@media (min-width: 900px) {
+  main.mens-home {
+    width: min(100% - 3rem, 72rem);
+  }
+  main.mens-home > .crumbs,
+  main.mens-home > .page-intro,
+  main.mens-home > #holy-days {
+    width: min(100%, 42rem);
+    margin-inline: auto;
+  }
+  .week-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.9fr);
+    column-gap: 1.75rem;
+    align-items: start;
+    margin-top: 1.85rem;
+  }
+  .week-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.85rem;
+  }
+  .week-layout > .block,
+  .week-side > .block {
+    margin: 0;
+  }
+}
+
 @media (min-width: 700px) {
   .feature .btn,
   .intro-action .btn { width: auto; }
