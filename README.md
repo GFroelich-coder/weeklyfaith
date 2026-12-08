@@ -10,11 +10,12 @@ The site is plain HTML, CSS, and JavaScript, with no build step. GitHub Pages se
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home page. The group list, this week, and the archive are filled from `js/data.js`. |
+| `index.html` | Home page. The welcome and the this-week card stay put. The card is filled from `js/data.js`. A link goes to the Men's Group page. |
 | `js/data.js` | Groups, weeks, and an empty `churches` list for a later church picker. |
 | `css/site.css` | Shared styles. Accent color follows `data-accent` on `<body>`. |
 | `js/trivia.js` | The trivia game. It reads the JSON block on the week page. |
-| `mens/2026-12-13/` | Men's Group page for Gaudete Sunday, December 13, 2026. |
+| `mens/index.html` | Men's Group page. Lists that group's weekly pages from `js/data.js`, newest first. |
+| `mens/2026-12-13/` | Men's Group study for Gaudete Sunday, December 13, 2026. |
 | `template/week.html` | Copy-and-fill template for the next week. Not a public study page. |
 
 ## Add a new week
@@ -53,7 +54,7 @@ The site is plain HTML, CSS, and JavaScript, with no build step. GitHub Pages se
 
 `date` is the Sunday, `YYYY-MM-DD`. `path` is relative to the site root and must point at that week's `index.html`. `group` must match a group `id`.
 
-The home page treats the coming Sunday (or today, when today is Sunday) as "this week." A page for that date is the highlight. Older pages for that group are listed under Earlier weeks. You do not edit the cards by hand.
+The home page treats the coming Sunday (or today, when today is Sunday) as "this week." A page for that date is the highlight. The group landing page (`mens/index.html` for the Men's Group) lists that group's published weeks from `js/data.js`, newest first. You do not edit that list by hand.
 
 Optional: update the `<noscript>` link in `index.html` so a browser with JavaScript turned off still reaches the newest page.
 
@@ -65,17 +66,19 @@ Optional: update the `<noscript>` link in `index.html` so a browser with JavaScr
 
 ```js
 {
-  id: "womens",
-  name: "Women's Group",
-  slug: "womens",
+  id: "example",
+  name: "Example Group",
+  slug: "example",
   status: "live",
   description: "Who the page is for, in one or two sentences."
 }
 ```
 
-`id` and `slug` stay lowercase, with hyphens. The folder name is the slug. `status` is `"live"` or `"soon"`. A group marked `soon` shows as Coming soon and is not a link until it has a week.
+`id` and `slug` stay lowercase, with hyphens. The folder name is the slug. `status` is `"live"` when the group has a landing page. Set `hidden: true` to keep a group in the file without showing it.
 
-2. When the first page is ready, set `status` to `"live"`, create `{slug}/{YYYY-MM-DD}/index.html` from the template, and add a week whose `group` is that `id`.
+2. Copy `mens/index.html` to `{slug}/index.html`. Set `data-group` to the group `id`, and point the intro at that group. `data-root` stays `..` while the page lives one folder down.
+3. Add a card on the home page that links to `{slug}/index.html`.
+4. When the first study is ready, create `{slug}/{YYYY-MM-DD}/index.html` from the week template, and add a week whose `group` is that `id`. The landing page picks it up from `js/data.js`.
 
 ## A church picker later
 

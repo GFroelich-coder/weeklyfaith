@@ -1,4 +1,4 @@
-/* Home page: this week, groups, and the archive, all from js/data.js. */
+/* Home page and group landing pages, filled from js/data.js. */
 (function () {
   "use strict";
 
@@ -27,9 +27,17 @@
     return typeof path === "string" && /^[a-z0-9._/-]+$/i.test(path) && path.indexOf("..") === -1;
   }
 
+  function hrefFromRoot(path) {
+    var root = document.body && document.body.getAttribute("data-root");
+    if (!root) return path;
+    return root.replace(/\/$/, "") + "/" + String(path).replace(/^\//, "");
+  }
+
   function groupsToShow() {
     var church = selectedChurch();
-    var groups = data.groups || [];
+    var groups = (data.groups || []).filter(function (group) {
+      return group && group.hidden !== true && group.status !== "hidden";
+    });
     if (!church || !church.groups) return groups;
     return groups.filter(function (group) {
       return church.groups.indexOf(group.id) !== -1;
@@ -138,7 +146,7 @@
     weeks.forEach(function (week) {
       var item = document.createElement("li");
       var link = document.createElement("a");
-      link.href = week.path;
+      link.href = hrefFromRoot(week.path);
       var date = document.createElement("span");
       date.className = "archive-date";
       date.textContent = formatLong(week.date);
@@ -194,11 +202,61 @@
     mount.replaceChildren(label);
   }
 
+  function renderGroupWeeks() {
+    var mount = document.querySelector("[data-mount='group-weeks']");
+    if (!mount) return;
+    var groupId = mount.getAttribute("data-group");
+    var list = weeksToShow().filter(function (week) {
+      return week.group === groupId;
+    }).sort(function (a, b) {
+      if (a.date < b.date) return 1;
+      if (a.date > b.date) return -1;
+      return 0;
+    });
+
+    mount.replaceChildren();
+    if (!list.length) {
+      var empty = document.createElement("p");
+      empty.className = "quiet";
+      empty.textContent = "No pages posted yet.";
+      mount.append(empty);
+      return;
+    }
+
+    var ul = document.createElement("ul");
+    ul.className = "archive-list";
+    list.forEach(function (week) {
+      var item = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = hrefFromRoot(week.path);
+      link.className = "accent-" + (week.accent || "violet");
+      var date = document.createElement("span");
+      date.className = "archive-date";
+      date.textContent = formatLong(week.date);
+      var title = document.createElement("span");
+      title.className = "archive-title";
+      title.textContent = week.title;
+      link.append(date, title);
+      if (week.sunday || week.lectionaryYear) {
+        var line = document.createElement("span");
+        line.className = "archive-line";
+        line.textContent = [week.sunday, week.lectionaryYear ? "Year " + week.lectionaryYear : ""]
+          .filter(Boolean)
+          .join(" · ");
+        link.append(line);
+      }
+      item.append(link);
+      ul.append(item);
+    });
+    mount.append(ul);
+  }
+
   function renderHome() {
     var weekMount = document.querySelector("[data-mount='this-week']");
     var groupMount = document.querySelector("[data-mount='groups']");
     var archiveMount = document.querySelector("[data-mount='archive']");
-    if (!weekMount && !groupMount && !archiveMount) return;
+    var groupWeeksMount = document.querySelector("[data-mount='group-weeks']");
+    if (!weekMount && !groupMount && !archiveMount && !groupWeeksMount) return;
 
     renderChurchPicker();
 
@@ -224,7 +282,6 @@
       } else {
         featured.forEach(function (item) {
           var week = item.week;
-          var group = groupById(week.group);
           var card = document.createElement("article");
           card.className = "feature accent-" + (week.accent || "violet");
 
@@ -241,7 +298,7 @@
 
           var line = document.createElement("p");
           line.className = "feature-line";
-          line.textContent = [week.sunday, week.lectionaryYear ? "Year " + week.lectionaryYear : "", group ? group.name : ""]
+          line.textContent = [week.sunday, week.lectionaryYear ? "Year " + week.lectionaryYear : ""]
             .filter(Boolean)
             .join(" · ");
 
@@ -260,11 +317,6 @@
             card.append(readings);
           }
 
-          var link = document.createElement("a");
-          link.className = "btn";
-          link.href = week.path;
-          link.textContent = "Open this week's page";
-          card.append(link);
           weekMount.append(card);
         });
       }
@@ -283,7 +335,7 @@
         var live = group.status === "live" && feature;
         var card = document.createElement(live ? "a" : "article");
         card.className = "group-card" + (live ? "" : " is-soon");
-        if (live) card.href = feature.week.path;
+        if (live) card.href = hrefFromRoot(feature.week.path);
 
         var heading = document.createElement("h3");
         heading.textContent = group.name;
@@ -349,6 +401,8 @@
         archiveMount.append(pending);
       }
     }
+
+    renderGroupWeeks();
   }
 
   renderHome();

@@ -1,7 +1,8 @@
 /* Weekly Faith catalog.
  *
- * The home page reads this file. Add a group or a week here, then add the
- * week's HTML page. You do not have to rewrite the home page.
+ * The home page and each group landing page read this file. Add a week here,
+ * then add the week's HTML page. The group page lists it. You do not rewrite
+ * the list by hand.
  *
  * churches is reserved for a later "pick your church" layer. Leave it empty.
  * This site names no parish and no diocese. When a church list is added,
@@ -20,35 +21,8 @@ window.WEEKLY_FAITH = {
       name: "Men's Group",
       slug: "mens",
       status: "live",
-      description: "A weekly study for men: the Sunday readings in plain words, talking points for home and work, and a short trivia game."
-    },
-    {
-      id: "womens",
-      name: "Women's Group",
-      slug: "womens",
-      status: "soon",
-      description: "A weekly study for women, on the same Sunday readings."
-    },
-    {
-      id: "couples",
-      name: "Couples",
-      slug: "couples",
-      status: "soon",
-      description: "A weekly page for couples to read and talk about together."
-    },
-    {
-      id: "young-adults",
-      name: "Young Adults",
-      slug: "young-adults",
-      status: "soon",
-      description: "A weekly page for young adults."
-    },
-    {
-      id: "youth",
-      name: "Youth",
-      slug: "youth",
-      status: "soon",
-      description: "A weekly page for youth groups."
+      description: "A weekly study for men: the Sunday readings in plain words, talking points for home and work, and a short trivia game.",
+      landing: "mens/index.html"
     }
   ],
   weeks: [
