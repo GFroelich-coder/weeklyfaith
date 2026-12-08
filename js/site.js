@@ -1,0 +1,355 @@
+/* Home page: this week, groups, and the archive, all from js/data.js. */
+(function () {
+  "use strict";
+
+  var data = window.WEEKLY_FAITH;
+  if (!data) return;
+
+  var CHURCH_KEY = "weeklyfaith.church";
+
+  function selectedChurch() {
+    var churches = data.churches || [];
+    if (!churches.length) return null;
+    var id = null;
+    try {
+      id = localStorage.getItem(CHURCH_KEY);
+    } catch (err) {
+      id = null;
+    }
+    if (!id) return null;
+    for (var i = 0; i < churches.length; i++) {
+      if (churches[i].id === id) return churches[i];
+    }
+    return null;
+  }
+
+  function isSafePath(path) {
+    return typeof path === "string" && /^[a-z0-9._/-]+$/i.test(path) && path.indexOf("..") === -1;
+  }
+
+  function groupsToShow() {
+    var church = selectedChurch();
+    var groups = data.groups || [];
+    if (!church || !church.groups) return groups;
+    return groups.filter(function (group) {
+      return church.groups.indexOf(group.id) !== -1;
+    });
+  }
+
+  function weeksToShow() {
+    var church = selectedChurch();
+    return (data.weeks || []).filter(function (week) {
+      if (!week || !week.date || !week.group || !week.title || !isSafePath(week.path)) return false;
+      if (week.church && (!church || week.church !== church.id)) return false;
+      if (church && church.groups && church.groups.indexOf(week.group) === -1) return false;
+      return true;
+    });
+  }
+
+  function groupById(id) {
+    var groups = data.groups || [];
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].id === id) return groups[i];
+    }
+    return null;
+  }
+
+  function groupIndex(id) {
+    var groups = data.groups || [];
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].id === id) return i;
+    }
+    return 999;
+  }
+
+  function comingSunday(now) {
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var delta = (7 - d.getDay()) % 7;
+    d.setDate(d.getDate() + delta);
+    return d;
+  }
+
+  function toISO(date) {
+    var month = String(date.getMonth() + 1);
+    var day = String(date.getDate());
+    if (month.length < 2) month = "0" + month;
+    if (day.length < 2) day = "0" + day;
+    return date.getFullYear() + "-" + month + "-" + day;
+  }
+
+  function formatLong(iso) {
+    var parts = String(iso).split("-");
+    if (parts.length !== 3) return String(iso);
+    var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (isNaN(date.getTime())) return String(iso);
+    return date.toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  }
+
+  function featuredWeeks(weeks, sundayIso) {
+    var onSunday = weeks.filter(function (week) { return week.date === sundayIso; });
+    if (onSunday.length) {
+      return onSunday
+        .slice()
+        .sort(function (a, b) { return groupIndex(a.group) - groupIndex(b.group); })
+        .map(function (week) { return { week: week, label: "This Sunday" }; });
+    }
+
+    var byGroup = {};
+    weeks.forEach(function (week) {
+      if (!byGroup[week.group]) byGroup[week.group] = [];
+      byGroup[week.group].push(week);
+    });
+
+    var picks = [];
+    Object.keys(byGroup).forEach(function (groupId) {
+      var list = byGroup[groupId].slice().sort(function (a, b) {
+        if (a.date < b.date) return -1;
+        if (a.date > b.date) return 1;
+        return 0;
+      });
+      var future = null;
+      var past = null;
+      list.forEach(function (week) {
+        if (week.date > sundayIso && !future) future = week;
+        if (week.date < sundayIso) past = week;
+      });
+      if (future) picks.push({ week: future, label: "Coming up" });
+      else if (past) picks.push({ week: past, label: "Latest page" });
+    });
+
+    picks.sort(function (a, b) { return groupIndex(a.week.group) - groupIndex(b.week.group); });
+    return picks;
+  }
+
+  function joinNames(names) {
+    if (names.length <= 1) return names[0] || "";
+    if (names.length === 2) return names[0] + " and " + names[1];
+    return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
+  }
+
+  function weekLinkList(weeks) {
+    var list = document.createElement("ul");
+    list.className = "archive-list";
+    weeks.forEach(function (week) {
+      var item = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = week.path;
+      var date = document.createElement("span");
+      date.className = "archive-date";
+      date.textContent = formatLong(week.date);
+      var title = document.createElement("span");
+      title.className = "archive-title";
+      title.textContent = week.title;
+      link.append(date, title);
+      item.append(link);
+      list.append(item);
+    });
+    return list;
+  }
+
+  function renderChurchPicker() {
+    var mount = document.querySelector("[data-mount='church']");
+    if (!mount) return;
+    var churches = data.churches || [];
+    if (!churches.length) {
+      mount.hidden = true;
+      mount.replaceChildren();
+      return;
+    }
+
+    mount.hidden = false;
+    var current = selectedChurch();
+    var label = document.createElement("label");
+    label.className = "church-picker";
+    var caption = document.createElement("span");
+    caption.textContent = "Your church";
+    var select = document.createElement("select");
+    select.setAttribute("aria-label", "Your church");
+    var any = document.createElement("option");
+    any.value = "";
+    any.textContent = "All public pages";
+    select.append(any);
+    churches.forEach(function (church) {
+      var option = document.createElement("option");
+      option.value = church.id;
+      option.textContent = church.name;
+      if (current && current.id === church.id) option.selected = true;
+      select.append(option);
+    });
+    select.addEventListener("change", function () {
+      try {
+        if (select.value) localStorage.setItem(CHURCH_KEY, select.value);
+        else localStorage.removeItem(CHURCH_KEY);
+      } catch (err) {
+        /* Storage can be blocked. The picker still shows the current choice. */
+      }
+      renderHome();
+    });
+    label.append(caption, select);
+    mount.replaceChildren(label);
+  }
+
+  function renderHome() {
+    var weekMount = document.querySelector("[data-mount='this-week']");
+    var groupMount = document.querySelector("[data-mount='groups']");
+    var archiveMount = document.querySelector("[data-mount='archive']");
+    if (!weekMount && !groupMount && !archiveMount) return;
+
+    renderChurchPicker();
+
+    var weeks = weeksToShow();
+    var groups = groupsToShow();
+    var sundayIso = toISO(comingSunday(new Date()));
+    var featured = featuredWeeks(weeks, sundayIso);
+    var highlighted = {};
+    featured.forEach(function (item) { highlighted[item.week.id] = true; });
+
+    var season = document.querySelector("[data-mount='season']");
+    if (season && featured[0] && featured[0].week.seasonLabel) {
+      season.textContent = featured[0].week.seasonLabel;
+    }
+
+    if (weekMount) {
+      weekMount.replaceChildren();
+      if (!featured.length) {
+        var empty = document.createElement("p");
+        empty.className = "quiet";
+        empty.textContent = "The next Sunday page has not been posted yet.";
+        weekMount.append(empty);
+      } else {
+        featured.forEach(function (item) {
+          var week = item.week;
+          var group = groupById(week.group);
+          var card = document.createElement("article");
+          card.className = "feature accent-" + (week.accent || "violet");
+
+          var kicker = document.createElement("p");
+          kicker.className = "kicker";
+          kicker.textContent = item.label;
+
+          var heading = document.createElement("h3");
+          heading.textContent = week.title;
+
+          var date = document.createElement("p");
+          date.className = "feature-date";
+          date.textContent = formatLong(week.date);
+
+          var line = document.createElement("p");
+          line.className = "feature-line";
+          line.textContent = [week.sunday, week.lectionaryYear ? "Year " + week.lectionaryYear : "", group ? group.name : ""]
+            .filter(Boolean)
+            .join(" · ");
+
+          card.append(kicker, heading, date, line);
+
+          if (week.summary) {
+            var summary = document.createElement("p");
+            summary.className = "feature-summary";
+            summary.textContent = week.summary;
+            card.append(summary);
+          }
+          if (week.readings) {
+            var readings = document.createElement("p");
+            readings.className = "feature-readings";
+            readings.textContent = week.readings;
+            card.append(readings);
+          }
+
+          var link = document.createElement("a");
+          link.className = "btn";
+          link.href = week.path;
+          link.textContent = "Open this week's page";
+          card.append(link);
+          weekMount.append(card);
+        });
+      }
+    }
+
+    if (groupMount) {
+      groupMount.replaceChildren();
+      groups.forEach(function (group) {
+        var feature = null;
+        for (var i = 0; i < featured.length; i++) {
+          if (featured[i].week.group === group.id) {
+            feature = featured[i];
+            break;
+          }
+        }
+        var live = group.status === "live" && feature;
+        var card = document.createElement(live ? "a" : "article");
+        card.className = "group-card" + (live ? "" : " is-soon");
+        if (live) card.href = feature.week.path;
+
+        var heading = document.createElement("h3");
+        heading.textContent = group.name;
+        var status = document.createElement("p");
+        status.className = "group-status";
+        if (live) status.textContent = feature.label;
+        else if (group.status === "live") status.textContent = "No page yet";
+        else status.textContent = "Coming soon";
+        var desc = document.createElement("p");
+        desc.className = "group-desc";
+        desc.textContent = group.description || "";
+        card.append(heading, status, desc);
+        groupMount.append(card);
+      });
+    }
+
+    if (archiveMount) {
+      archiveMount.replaceChildren();
+      var soonNames = [];
+      groups.forEach(function (group) {
+        var mine = weeks.filter(function (week) { return week.group === group.id; });
+        var past = mine
+          .filter(function (week) { return week.date < sundayIso && !highlighted[week.id]; })
+          .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+        var scheduled = mine
+          .filter(function (week) { return week.date > sundayIso && !highlighted[week.id]; })
+          .sort(function (a, b) { return a.date > b.date ? 1 : -1; });
+
+        if (!past.length && !scheduled.length && group.status !== "live") {
+          soonNames.push(group.name);
+          return;
+        }
+
+        var block = document.createElement("div");
+        block.className = "archive-group";
+        var heading = document.createElement("h3");
+        heading.textContent = group.name;
+        block.append(heading);
+
+        if (past.length) {
+          block.append(weekLinkList(past));
+        } else {
+          var note = document.createElement("p");
+          note.className = "quiet";
+          note.textContent = "No earlier weeks yet.";
+          block.append(note);
+        }
+
+        if (scheduled.length) {
+          var label = document.createElement("p");
+          label.className = "archive-label";
+          label.textContent = "Scheduled";
+          block.append(label, weekLinkList(scheduled));
+        }
+
+        archiveMount.append(block);
+      });
+
+      if (soonNames.length) {
+        var pending = document.createElement("p");
+        pending.className = "quiet";
+        pending.textContent = joinNames(soonNames) + (soonNames.length === 1 ? " is coming soon." : " are coming soon.");
+        archiveMount.append(pending);
+      }
+    }
+  }
+
+  renderHome();
+})();

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  COPY this file to:  {group-slug}/{YYYY-MM-DD}/index.html
+  Example:            mens/2026-12-20/index.html
+
+  The file must stay two folders below the site root so the __ROOT__ links work.
+  Search for __ and replace every token. Tokens are listed in README.md.
+
+  DELETE the noindex meta and the template banner on a real week page.
+  If this Sunday has no traditional name, delete the whole section id="sunday-name".
+
+  Do not paste full Scripture text. Use citations and short summaries in your own words.
+  Do not name a parish, diocese, or parish website.
+
+  Then add one record to the weeks array in js/data.js.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <!-- DELETE this meta on a real week page -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#4a276c">
+  <meta name="author" content="Gregg Froelich">
+  <title>__TITLE__ (__DATE_LONG__) · __GROUP_NAME__ · Weekly Faith</title>
+  <meta name="description" content="__DESCRIPTION__">
+  <link rel="canonical" href="https://weeklyfaith.org/__GROUP_SLUG__/__DATE_ISO__/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Weekly Faith">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://weeklyfaith.org/__GROUP_SLUG__/__DATE_ISO__/">
+  <meta property="og:title" content="__TITLE__ · __DATE_LONG__">
+  <meta property="og:description" content="__DESCRIPTION__">
+  <meta property="og:image" content="https://weeklyfaith.org/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="__TITLE__, __DATE_LONG__. __GROUP_NAME__ page from Weekly Faith.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="__TITLE__ · __DATE_LONG__">
+  <meta name="twitter:description" content="__DESCRIPTION__">
+  <meta name="twitter:image" content="https://weeklyfaith.org/img/og.png">
+  <link rel="icon" href="__ROOT__/img/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="__ROOT__/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="__ROOT__/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="__ROOT__/css/site.css">
+</head>
+<!--
+  data-accent: violet (Advent), rose (Gaudete or Laetare), white or gold (Christmas and other feasts),
+  green (Ordinary Time), red (Pentecost, martyrs, Palm Sunday).
+  data-season: advent, christmas, lent, easter, ordinary.
+-->
+<body data-accent="__ACCENT__" data-season="__SEASON__" data-group="__GROUP_SLUG__" data-date="__DATE_ISO__">
+  <!-- DELETE this banner on a real week page -->
+  <p class="template-banner">Template only. Copy this file to start a new week. It is not a study page.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="__ROOT__/index.html">
+        <img class="mark" src="__ROOT__/img/mark.svg" width="40" height="40" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Weekly Faith</span>
+          <span class="brand-tag">Sunday readings, in plain words</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap week">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="__ROOT__/index.html">Weekly Faith</a></li>
+        <li><a href="__ROOT__/index.html#groups">__GROUP_NAME__</a></li>
+        <li aria-current="page">__DATE_HUMAN__</li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="week-hero">
+        <p class="kicker">__GROUP_NAME__</p>
+        <h1>__TITLE__</h1>
+        <p class="lede">__DATE_LONG__ · __SUNDAY__ · Lectionary Year __YEAR__</p>
+        <p>__WHO_IT_IS_FOR__</p>
+        <ul class="chips">
+          <li class="chip">__CHIP_1__</li>
+          <li class="chip">Year __YEAR__</li>
+        </ul>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <a href="#sunday-name">Name</a>
+        <a href="#readings">Readings</a>
+        <a href="#first-reading">First reading</a>
+        <a href="#psalm">Psalm</a>
+        <a href="#second-reading">Second reading</a>
+        <a href="#gospel">Gospel</a>
+        <a href="#connections">Connection</a>
+        <a href="#challenge">Challenge</a>
+        <a href="#trivia">Trivia</a>
+        <a href="#holy-days">Holy days</a>
+      </nav>
+
+      <!-- DELETE this whole section when the Sunday has no traditional name. -->
+      <section id="sunday-name" aria-labelledby="sunday-name-heading">
+        <h2 id="sunday-name-heading">About this Sunday's name: __TRADITIONAL_NAME__</h2>
+        <p>__NAME_EXPLANATION__</p>
+      </section>
+
+      <section id="readings" aria-labelledby="readings-heading">
+        <h2 id="readings-heading">This Sunday's readings</h2>
+        <p>__READINGS_INTRO__</p>
+        <dl class="readings">
+          <div>
+            <dt>First reading</dt>
+            <dd>__FIRST_CITE__</dd>
+          </div>
+          <div>
+            <dt>Responsorial</dt>
+            <dd>__PSALM_CITE__</dd>
+          </div>
+          <div>
+            <dt>Second reading</dt>
+            <dd>__SECOND_CITE__</dd>
+          </div>
+          <div>
+            <dt>Gospel</dt>
+            <dd>__GOSPEL_CITE__</dd>
+          </div>
+        </dl>
+        <ul class="link-cards">
+          <li>
+            <a class="link-card" href="__USCCB_URL__" rel="noopener noreferrer" target="_blank">
+              <span class="link-kicker">USCCB Daily Readings</span>
+              <span class="link-title">Read the full readings for __DATE_HUMAN__</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="first-reading" aria-labelledby="first-reading-heading">
+        <h2 id="first-reading-heading">First reading: __FIRST_CITE__</h2>
+        <p>__FIRST_SUMMARY__</p>
+        <p class="talk-label">Talking points</p>
+        <ol class="talk">
+          <li>__FIRST_POINT_1__</li>
+        </ol>
+      </section>
+
+      <section id="psalm" aria-labelledby="psalm-heading">
+        <h2 id="psalm-heading">Responsorial psalm: __PSALM_CITE__</h2>
+        <p>__PSALM_SUMMARY__</p>
+        <p class="talk-label">Talking points</p>
+        <ul class="talk">
+          <li>__PSALM_POINT_1__</li>
+        </ul>
+      </section>
+
+      <section id="second-reading" aria-labelledby="second-reading-heading">
+        <h2 id="second-reading-heading">Second reading: __SECOND_CITE__</h2>
+        <p>__SECOND_SUMMARY__</p>
+        <p class="talk-label">Talking points</p>
+        <ol class="talk">
+          <li>__SECOND_POINT_1__</li>
+        </ol>
+      </section>
+
+      <section id="gospel" aria-labelledby="gospel-heading">
+        <h2 id="gospel-heading">Gospel: __GOSPEL_CITE__</h2>
+        <p>__GOSPEL_SUMMARY__</p>
+        <p class="talk-label">Talking points</p>
+        <ol class="talk">
+          <li>__GOSPEL_POINT_1__</li>
+        </ol>
+      </section>
+
+      <section id="connections" aria-labelledby="connections-heading">
+        <h2 id="connections-heading">How the readings connect</h2>
+        <p>__CONNECTION__</p>
+        <div class="callout">
+          <h3 class="callout-lead" id="challenge">Challenge for the week</h3>
+          <p>__CHALLENGE__</p>
+        </div>
+      </section>
+
+      <section id="trivia" aria-labelledby="trivia-heading" data-trivia>
+        <h2 id="trivia-heading">Trivia: this week's readings</h2>
+        <p>__TRIVIA_INTRO__</p>
+        <div class="trivia-card" data-trivia-mount></div>
+        <p class="visually-hidden" data-trivia-live aria-live="polite" aria-atomic="true"></p>
+        <noscript><p>Turn on JavaScript to play the trivia game.</p></noscript>
+        <!--
+          Replace the sample with this Sunday's questions.
+          answer is the 0-based index of the correct option.
+          Do not paste the Scripture text into the explanation.
+        -->
+        <script type="application/json" data-trivia-json>
+[
+  {
+    "prompt": "Write the question here.",
+    "options": ["First choice", "Second choice", "Third choice", "Fourth choice"],
+    "answer": 0,
+    "explanation": "Say why the answer is right, in your own words.",
+    "cite": "Book 1:1"
+  }
+]
+        </script>
+      </section>
+
+      <section id="holy-days" aria-labelledby="holy-days-heading">
+        <h2 id="holy-days-heading">Upcoming holy days</h2>
+        <p class="section-note">__HOLY_DAY_RANGE__</p>
+        <ol class="holy-days">
+          <li class="is-current" aria-current="date">
+            <p class="holy-date">__SHORT_DATE__</p>
+            <div>
+              <p class="holy-title">__SUNDAY__</p>
+              <p class="holy-detail">Sunday · The readings on this page</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="links" aria-labelledby="links-heading">
+        <h2 id="links-heading">Links</h2>
+        <p>__LINKS_INTRO__</p>
+        <ul class="link-cards">
+          <li>
+            <a class="link-card" href="__USCCB_URL__" rel="noopener noreferrer" target="_blank">
+              <span class="link-kicker">USCCB Daily Readings</span>
+              <span class="link-title">Sunday readings for __DATE_HUMAN__</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <p class="footnote">Readings and holy-day dates checked against the USCCB Daily Readings and the USCCB liturgical calendar. Scripture text is not reproduced; follow the USCCB link to read it.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="disclaimer">Weekly Faith is an independent resource and is not an official ministry of, or endorsed by, any parish or diocese. Readings are referenced by citation; full texts at <a href="https://bible.usccb.org" rel="noopener noreferrer" target="_blank">bible.usccb.org<span class="visually-hidden"> (opens in a new tab)</span></a>. Faithful to the teaching of the Catholic Church (<a href="https://www.vatican.va/archive/ENG0015/_INDEX.HTM" rel="noopener noreferrer" target="_blank">Catechism of the Catholic Church<span class="visually-hidden"> (opens in a new tab)</span></a>).</p>
+      <p class="copyright">© 2026 Gregg Froelich</p>
+    </div>
+  </footer>
+
+  <script src="__ROOT__/js/trivia.js"></script>
+</body>
+</html>

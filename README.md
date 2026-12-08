@@ -1,1 +1,95 @@
-# weeklyfaith
+# Weekly Faith
+
+Free, independent Catholic pages for the Sunday Mass readings, published at [weeklyfaith.org](https://weeklyfaith.org). Maintained by Gregg Froelich.
+
+Each week there is a fresh page on the coming Sunday: short summaries in plain words, talking points for faith, family, and work, a note on how the readings connect, one challenge, a tap-to-answer trivia game, and upcoming holy days. Anyone can follow it. The site names no parish and no diocese.
+
+The site is plain HTML, CSS, and JavaScript, with no build step. GitHub Pages serves the root of `main`. `CNAME` sets the apex domain `weeklyfaith.org` (`www.weeklyfaith.org` is a DNS alias). `.nojekyll` tells GitHub Pages to publish the files as they are.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | Home page. The group list, this week, and the archive are filled from `js/data.js`. |
+| `js/data.js` | Groups, weeks, and an empty `churches` list for a later church picker. |
+| `css/site.css` | Shared styles. Accent color follows `data-accent` on `<body>`. |
+| `js/trivia.js` | The trivia game. It reads the JSON block on the week page. |
+| `mens/2026-12-13/` | Men's Group page for Gaudete Sunday, December 13, 2026. |
+| `template/week.html` | Copy-and-fill template for the next week. Not a public study page. |
+
+## Add a new week
+
+1. Copy `template/week.html` to `{group-slug}/{YYYY-MM-DD}/index.html`.
+   Example: `mens/2026-12-20/index.html`.
+   Keep the page two folders below the site root so the asset links resolve. The template uses `__ROOT__` for that (`../..`).
+2. Search the copy for `__` and replace every token. Then delete the template banner and the `noindex` meta tag.
+3. Write summaries in your own words. Cite the readings. Do not paste the Scripture text. Link the USCCB page for that Sunday (the date is in the URL, like `https://bible.usccb.org/bible/readings/122026.cfm`).
+4. If the Sunday has a traditional name (Gaudete, Laetare, and others), keep "About this Sunday's name" and explain it in a short paragraph. If it does not, delete that section and its link in the on-this-page nav.
+5. Set `data-accent` to the liturgical color:
+   - `violet` — Advent
+   - `rose` — Gaudete Sunday or Laetare Sunday
+   - `white` or `gold` — Christmas and other feast days (both use a gold accent so the text stays readable)
+   - `green` — Ordinary Time
+   - `red` — Pentecost, Palm Sunday, martyrs
+6. Put the trivia questions in the JSON block. Each object needs `prompt`, `options` (four strings), `answer` (the correct option's index, starting at 0), `explanation`, and `cite`.
+7. Add one object to the `weeks` array in `js/data.js`:
+
+```js
+{
+  id: "2026-12-20-mens",
+  group: "mens",
+  date: "2026-12-20",
+  path: "mens/2026-12-20/index.html",
+  title: "Fourth Sunday of Advent",
+  sunday: "Fourth Sunday of Advent",
+  lectionaryYear: "B",
+  season: "advent",
+  seasonLabel: "Advent",
+  accent: "violet",
+  summary: "One or two sentences in plain words.",
+  readings: "Book · Book · Book · Book"
+}
+```
+
+`date` is the Sunday, `YYYY-MM-DD`. `path` is relative to the site root and must point at that week's `index.html`. `group` must match a group `id`.
+
+The home page treats the coming Sunday (or today, when today is Sunday) as "this week." A page for that date is the highlight. Older pages for that group are listed under Earlier weeks. You do not edit the cards by hand.
+
+Optional: update the `<noscript>` link in `index.html` so a browser with JavaScript turned off still reaches the newest page.
+
+8. Add the new URL to `sitemap.xml`.
+
+## Add a new group
+
+1. Add an object to `groups` in `js/data.js`:
+
+```js
+{
+  id: "womens",
+  name: "Women's Group",
+  slug: "womens",
+  status: "live",
+  description: "Who the page is for, in one or two sentences."
+}
+```
+
+`id` and `slug` stay lowercase, with hyphens. The folder name is the slug. `status` is `"live"` or `"soon"`. A group marked `soon` shows as Coming soon and is not a link until it has a week.
+
+2. When the first page is ready, set `status` to `"live"`, create `{slug}/{YYYY-MM-DD}/index.html` from the template, and add a week whose `group` is that `id`.
+
+## A church picker later
+
+`churches` in `js/data.js` is an empty array on purpose. The home page already looks for it. To offer a church picker without rewriting the pages, add entries shaped like `{ id, name, groups: ["mens"] }`. A week can set `church: "that-id"` so it only appears for that church. Weeks with no `church` stay public. The choice is stored in the browser under `weeklyfaith.church`.
+
+Do not put a real parish or diocese name in the repo while this site is the independent Weekly Faith resource.
+
+## Editorial rules
+
+- Do not name a parish, a diocese, or a parish website.
+- Do not paste Scripture. Cite the passage and summarize it in your own words.
+- Keep the footer disclaimer on every page. It states that Weekly Faith is independent, points to bible.usccb.org for the full readings, and names the Catechism of the Catholic Church.
+- Keep the tone plain enough to read out loud in a group.
+
+## Publish
+
+Merge to `main`. GitHub Pages serves that branch from the repository root. DNS for `weeklyfaith.org` and `www.weeklyfaith.org` already points at GitHub Pages.
