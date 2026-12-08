@@ -183,7 +183,8 @@
         <noscript><p>Turn on JavaScript to play the trivia game.</p></noscript>
         <!--
           Replace the sample with this Sunday's questions.
-          answer is the 0-based index of the correct option.
+          answer is the 0-based index of the correct option in this list.
+          trivia.js shuffles the choices on each page load and re-letters them A to D.
           Do not paste the Scripture text into the explanation.
         -->
         <script type="application/json" data-trivia-json>
@@ -191,7 +192,7 @@
   {
     "prompt": "Write the question here.",
     "options": ["First choice", "Second choice", "Third choice", "Fourth choice"],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Say why the answer is right, in your own words.",
     "cite": "Book 1:1"
   }

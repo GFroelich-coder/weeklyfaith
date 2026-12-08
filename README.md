@@ -14,7 +14,7 @@ The site is plain HTML, CSS, and JavaScript, with no build step. GitHub Pages se
 | `js/data.js` | Groups, weeks, and an empty `churches` list for a later church picker. |
 | `js/holydays.js` | Holy days and feasts. The home page and the Men's Group page show today through the next 45 days. |
 | `css/site.css` | Shared styles. Accent color follows `data-accent` on `<body>`. |
-| `js/trivia.js` | The trivia game. It reads the JSON block on the week page. |
+| `js/trivia.js` | The trivia game. It reads the JSON block on the week page and shuffles each question's choices on load. |
 | `mens/index.html` | Men's Group page. Lists that group's weekly pages from `js/data.js`, newest first. |
 | `mens/2026-12-13/` | Men's Group study for Gaudete Sunday, December 13, 2026. |
 | `template/week.html` | Copy-and-fill template for the next week. Not a public study page. |
@@ -33,7 +33,7 @@ The site is plain HTML, CSS, and JavaScript, with no build step. GitHub Pages se
    - `white` or `gold` — Christmas and other feast days (both use a gold accent so the text stays readable)
    - `green` — Ordinary Time
    - `red` — Pentecost, Palm Sunday, martyrs
-6. Put the trivia questions in the JSON block. Each object needs `prompt`, `options` (four strings), `answer` (the correct option's index, starting at 0), `explanation`, and `cite`.
+6. Put the trivia questions in the JSON block. Each object needs `prompt`, `options` (four strings), `answer` (the index of the correct option in that list, starting at 0), `explanation`, and `cite`. `js/trivia.js` shuffles the choices on every page load and re-letters them, so the stored order is not what players see.
 7. Add one object to the `weeks` array in `js/data.js`:
 
 ```js

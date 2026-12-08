@@ -6,6 +6,37 @@
     return String.fromCharCode(65 + index);
   }
 
+  function fisherYates(list) {
+    var i, j, swap;
+    for (i = list.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      swap = list[i];
+      list[i] = list[j];
+      list[j] = swap;
+    }
+    return list;
+  }
+
+  /* Shuffle once per page load. The correct choice is tracked by identity, not by its old slot. */
+  function shuffleQuestion(question) {
+    var marked = question.options.map(function (text, optionIndex) {
+      return { text: text, correct: optionIndex === question.answer };
+    });
+    fisherYates(marked);
+    var answer = 0;
+    var options = marked.map(function (item, optionIndex) {
+      if (item.correct) answer = optionIndex;
+      return item.text;
+    });
+    return {
+      prompt: question.prompt,
+      options: options,
+      answer: answer,
+      explanation: question.explanation,
+      cite: question.cite
+    };
+  }
+
   function closingWords(score, total) {
     var pct = Math.round((score / total) * 100);
     if (pct === 100) return "Perfect score. You clearly spent time with the readings.";
@@ -33,6 +64,7 @@
       return;
     }
 
+    questions = questions.map(shuffleQuestion);
     root.setAttribute("data-trivia-ready", "true");
 
     var index = 0;
