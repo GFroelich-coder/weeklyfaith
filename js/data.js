@@ -40,6 +40,34 @@ window.WEEKLY_FAITH = {
       traditionalName: "Gaudete",
       summary: "Joy runs through every reading. Isaiah is clothed in salvation, Mary rejoices in God her Savior, Paul says to rejoice always, and John the Baptist points to the light.",
       readings: "Isaiah 61 · Luke 1 · 1 Thessalonians 5 · John 1"
+    },
+    {
+      id: "2026-12-20-mens",
+      group: "mens",
+      date: "2026-12-20",
+      path: "mens/2026-12-20/index.html",
+      title: "Fourth Sunday of Advent",
+      sunday: "Fourth Sunday of Advent",
+      lectionaryYear: "B",
+      season: "advent",
+      seasonLabel: "Advent",
+      accent: "violet",
+      summary: "God promises David a house and a son whose throne will last. Mary hears she will bear Jesus and gives her yes.",
+      readings: "2 Samuel 7 · Psalm 89 · Romans 16 · Luke 1"
+    },
+    {
+      id: "2026-12-27-mens",
+      group: "mens",
+      date: "2026-12-27",
+      path: "mens/2026-12-27/index.html",
+      title: "The Holy Family",
+      sunday: "The Holy Family of Jesus, Mary and Joseph",
+      lectionaryYear: "B",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      summary: "The feast holds up the household of Jesus, Mary, and Joseph, and calls a Christian home a domestic church.",
+      readings: "Sirach 3 · Psalm 128 · Colossians 3 · Luke 2"
     }
   ]
 };
