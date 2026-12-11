@@ -9,9 +9,10 @@
   --line: #e0d5c4;
   --violet: #4a276c;
   --violet-deep: #3b1d58;
-  --rosewood: #7a2e4d;
-  --rosewood-deep: #5e203a;
-  --rosewood-soft: #f8e6ec;
+  --rosewood: #8c2d52;
+  --rosewood-deep: #6b1e3d;
+  --rosewood-soft: #f4d5e0;
+  --blush: #fbf3f5;
   --rose: #8a3148;
   --rose-deep: #6f2438;
   --rose-soft: #f8e4e8;
@@ -62,8 +63,8 @@ body[data-accent="white"] {
   --accent-soft: var(--gold-soft);
 }
 
-/* Group identity. Liturgical data-accent still sets --accent on week pages.
-   Add a future group with three lines, for example:
+/* Group identity. Liturgical data-accent still sets --accent for season chips and badges.
+   A new group only needs its three color tokens. Shared rules below pick up --group.
    body[data-group="couples"] { --group: #1e5c40; --group-deep: #143d2b; --group-soft: #e5f3eb; }
    body[data-group="kids"] { --group: #8a6232; --group-deep: #5c4218; --group-soft: #f8efdc; }
    body[data-group="aa"] { --group: #3a4a6b; --group-deep: #24324d; --group-soft: #e7ebf4; }
@@ -78,21 +79,53 @@ body[data-group="womens"] {
   --group: var(--rosewood);
   --group-deep: var(--rosewood-deep);
   --group-soft: var(--rosewood-soft);
+  background:
+    radial-gradient(980px 420px at 50% -16%, color-mix(in srgb, var(--group) 32%, white), transparent 60%),
+    var(--blush);
 }
 
 body[data-accent="rosewood"] {
-  --accent: var(--rosewood-deep);
+  --accent: var(--rosewood);
   --accent-soft: var(--rosewood-soft);
 }
 
-body[data-group="womens"] {
-  background:
-    radial-gradient(820px 380px at 0% -8%, var(--group-soft), transparent 55%),
-    radial-gradient(900px 420px at 100% -10%, var(--accent-soft), transparent 52%),
-    var(--parchment);
+body[data-group] .site-header {
+  border-top: 4px solid var(--group);
+}
+
+body[data-group="womens"] .site-header,
+body[data-group="womens"] .toc {
+  background: color-mix(in srgb, var(--blush) 90%, white);
 }
 
 body[data-group="womens"] .brand-name { color: var(--group-deep); }
+
+body[data-group] .kicker,
+body[data-group] .eyebrow {
+  color: var(--group);
+}
+
+body[data-group] .btn:not(.btn-ghost),
+body[data-group] a.btn:not(.btn-ghost),
+body[data-group] a.btn:not(.btn-ghost):hover {
+  background: var(--group);
+}
+
+body[data-group] .crumbs a { color: var(--group-deep); }
+
+body[data-group] .toc a:hover,
+body[data-group] .toc a:focus-visible {
+  border-color: var(--group);
+  color: var(--group-deep);
+}
+
+body[data-group] .feature,
+body[data-group] .week-hero {
+  border-top: 6px solid var(--group);
+}
+
+body[data-group] .callout { background: var(--group-soft); }
+body[data-group] .callout-lead { color: var(--group-deep); }
 
 .group-card[data-group="mens"] {
   --accent: var(--violet);
@@ -100,7 +133,7 @@ body[data-group="womens"] .brand-name { color: var(--group-deep); }
 }
 
 .group-card[data-group="womens"] {
-  --accent: var(--rosewood-deep);
+  --accent: var(--rosewood);
   border-top: 6px solid var(--rosewood);
 }
 
@@ -204,12 +237,20 @@ a { color: var(--accent); }
 .lede { font-size: 1.15rem; }
 .intro-action {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: stretch;
-  gap: 0.65rem;
+  gap: 12px;
   margin: 1.15rem 0 0.15rem;
 }
-.intro-action .btn { width: 100%; }
+.intro-action .btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  padding-inline: 0.65rem;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
 
 .eyebrow,
 .kicker,
@@ -804,13 +845,12 @@ a.btn-ghost:hover {
 }
 
 @media (min-width: 700px) {
-  .intro-action {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+  .intro-action .btn {
+    flex: 0 0 auto;
+    padding-inline: 1.15rem;
+    font-size: inherit;
   }
-  .feature .btn,
-  .intro-action .btn { width: auto; }
+  .feature .btn { width: auto; }
   .group-grid { grid-template-columns: 1fr 1fr; }
   .week-hero,
   .feature,
