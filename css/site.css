@@ -9,6 +9,9 @@
   --line: #e0d5c4;
   --violet: #4a276c;
   --violet-deep: #3b1d58;
+  --rosewood: #7a2e4d;
+  --rosewood-deep: #5e203a;
+  --rosewood-soft: #f8e6ec;
   --rose: #8a3148;
   --rose-deep: #6f2438;
   --rose-soft: #f8e4e8;
@@ -57,6 +60,48 @@ body[data-accent="gold"],
 body[data-accent="white"] {
   --accent: var(--gold);
   --accent-soft: var(--gold-soft);
+}
+
+/* Group identity. Liturgical data-accent still sets --accent on week pages.
+   Add a future group with three lines, for example:
+   body[data-group="couples"] { --group: #1e5c40; --group-deep: #143d2b; --group-soft: #e5f3eb; }
+   body[data-group="kids"] { --group: #8a6232; --group-deep: #5c4218; --group-soft: #f8efdc; }
+   body[data-group="aa"] { --group: #3a4a6b; --group-deep: #24324d; --group-soft: #e7ebf4; }
+*/
+body[data-group="mens"] {
+  --group: var(--violet);
+  --group-deep: var(--violet-deep);
+  --group-soft: var(--violet-soft);
+}
+
+body[data-group="womens"] {
+  --group: var(--rosewood);
+  --group-deep: var(--rosewood-deep);
+  --group-soft: var(--rosewood-soft);
+}
+
+body[data-accent="rosewood"] {
+  --accent: var(--rosewood-deep);
+  --accent-soft: var(--rosewood-soft);
+}
+
+body[data-group="womens"] {
+  background:
+    radial-gradient(820px 380px at 0% -8%, var(--group-soft), transparent 55%),
+    radial-gradient(900px 420px at 100% -10%, var(--accent-soft), transparent 52%),
+    var(--parchment);
+}
+
+body[data-group="womens"] .brand-name { color: var(--group-deep); }
+
+.group-card[data-group="mens"] {
+  --accent: var(--violet);
+  border-top: 6px solid var(--violet);
+}
+
+.group-card[data-group="womens"] {
+  --accent: var(--rosewood-deep);
+  border-top: 6px solid var(--rosewood);
 }
 
 .accent-violet { --accent: var(--violet); --accent-soft: var(--violet-soft); }
@@ -338,6 +383,7 @@ a.group-card:focus-visible { border-color: var(--accent); }
   content: "▸";
 }
 .about-panel { margin-top: 0.35rem; }
+.about-panel[hidden] { display: none; }
 .about-panel p:last-child { margin-bottom: 0; }
 
 .readings-source { margin: 0.85rem 0 1rem; }
@@ -714,12 +760,16 @@ a.btn-ghost:hover {
 }
 
 @media (min-width: 900px) {
-  main.mens-home {
+  main.mens-home,
+  main.group-home {
     width: min(100% - 3rem, 72rem);
   }
   main.mens-home > .crumbs,
   main.mens-home > .page-intro,
-  main.mens-home > #holy-days {
+  main.mens-home > #holy-days,
+  main.group-home > .crumbs,
+  main.group-home > .page-intro,
+  main.group-home > #holy-days {
     width: min(100%, 42rem);
     margin-inline: auto;
   }

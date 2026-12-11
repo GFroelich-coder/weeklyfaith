@@ -23,6 +23,14 @@ window.WEEKLY_FAITH = {
       status: "live",
       description: "A weekly study for men: the Sunday readings in plain words, talking points for home and work, and a short trivia game.",
       landing: "mens/index.html"
+    },
+    {
+      id: "womens",
+      name: "Women's Group",
+      slug: "womens",
+      status: "live",
+      description: "A weekly study for women: the Sunday readings in plain words, talking points for home, prayer, and work, and a short trivia game.",
+      landing: "womens/index.html"
     }
   ],
   weeks: [
@@ -68,6 +76,35 @@ window.WEEKLY_FAITH = {
       accent: "gold",
       summary: "The feast holds up the household of Jesus, Mary, and Joseph, and calls a Christian home a domestic church.",
       readings: "Sirach 3 · Psalm 128 · Colossians 3 · Luke 2"
+    },
+    {
+      id: "2026-12-13-womens",
+      group: "womens",
+      date: "2026-12-13",
+      path: "womens/2026-12-13/index.html",
+      title: "Gaudete Sunday",
+      sunday: "Third Sunday of Advent",
+      lectionaryYear: "B",
+      season: "advent",
+      seasonLabel: "Advent",
+      accent: "rose",
+      traditionalName: "Gaudete",
+      summary: "Joy runs through the readings. Isaiah is clothed in salvation, Mary sings the Magnificat, Paul says rejoice always, and John points to the light.",
+      readings: "Isaiah 61 · Luke 1 · 1 Thessalonians 5 · John 1"
+    },
+    {
+      id: "2026-12-20-womens",
+      group: "womens",
+      date: "2026-12-20",
+      path: "womens/2026-12-20/index.html",
+      title: "Fourth Sunday of Advent",
+      sunday: "Fourth Sunday of Advent",
+      lectionaryYear: "B",
+      season: "advent",
+      seasonLabel: "Advent",
+      accent: "violet",
+      summary: "God promises David a lasting house. Mary hears the angel and gives her yes.",
+      readings: "2 Samuel 7 · Psalm 89 · Romans 16 · Luke 1"
     }
   ]
 };
