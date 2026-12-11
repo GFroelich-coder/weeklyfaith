@@ -26,7 +26,7 @@ The site is plain HTML, CSS, and JavaScript, with no build step. GitHub Pages se
    Keep the page two folders below the site root so the asset links resolve. The template uses `__ROOT__` for that (`../..`).
 2. Search the copy for `__` and replace every token. Then delete the template banner and the `noindex` meta tag.
 3. Write summaries in your own words. Cite the readings. Do not paste the Scripture text. The link between the readings intro and the citation boxes should read "Read the full readings at USCCB" and point at that Sunday's USCCB page (the date is in the URL, like `https://bible.usccb.org/bible/readings/122026.cfm`).
-4. If the Sunday has a traditional name (Gaudete, Laetare, and others), keep the "About this Sunday's name" block in the hero. It is expanded by default, and the button collapses it. If the Sunday has no traditional name, delete that block and the Name link in the on-this-page nav. Do not add a holy-days section to the week page.
+4. If the Sunday has a traditional name (Gaudete, Laetare, and others), keep the "About this Sunday's name" block in the hero. It starts collapsed; the button opens it. If the Sunday has no traditional name, delete that block and the Name link in the on-this-page nav. Do not add a holy-days section to the week page.
 5. Set `data-accent` to the liturgical color:
    - `violet` — Advent
    - `rose` — Gaudete Sunday or Laetare Sunday

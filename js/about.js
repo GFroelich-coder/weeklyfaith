@@ -9,6 +9,7 @@
   }
 
   document.querySelectorAll("[data-about-toggle]").forEach(function (button) {
+    setOpen(button, button.getAttribute("aria-expanded") === "true");
     button.addEventListener("click", function () {
       setOpen(button, button.getAttribute("aria-expanded") !== "true");
     });
