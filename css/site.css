@@ -202,7 +202,13 @@ a { color: var(--accent); }
 
 .page-intro { padding: 1.35rem 0 0.25rem; }
 .lede { font-size: 1.15rem; }
-.intro-action { margin: 1.15rem 0 0.15rem; }
+.intro-action {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+  margin: 1.15rem 0 0.15rem;
+}
 .intro-action .btn { width: 100%; }
 
 .eyebrow,
@@ -705,6 +711,12 @@ a.btn:hover {
 
 a.btn:hover,
 .btn:hover { color: #fff; filter: brightness(1.08); }
+
+.btn-womens,
+a.btn-womens,
+a.btn-womens:hover {
+  background: var(--rosewood);
+}
 .btn:disabled { opacity: 0.45; cursor: default; filter: none; }
 
 .btn-ghost,
@@ -792,6 +804,11 @@ a.btn-ghost:hover {
 }
 
 @media (min-width: 700px) {
+  .intro-action {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
   .feature .btn,
   .intro-action .btn { width: auto; }
   .group-grid { grid-template-columns: 1fr 1fr; }
