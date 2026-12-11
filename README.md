@@ -63,7 +63,7 @@ A weekly job adds one new week each Monday at 2:00 a.m. Chicago time. By hand or
 
 Optional: update the `<noscript>` link in `index.html` so a browser with JavaScript turned off still reaches the newest page.
 
-8. Add the new URL to `sitemap.xml`.
+8. Add the new URL to `sitemap.xml`, with a `lastmod` date (`YYYY-MM-DD`). Every published week page must be listed there.
 
 ## Add a holy day
 

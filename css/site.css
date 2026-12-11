@@ -181,7 +181,12 @@ a { color: var(--accent); }
   background: color-mix(in srgb, var(--parchment) 88%, white);
 }
 
-.header-inner { display: flex; align-items: center; }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
 
 .brand {
   display: flex;
@@ -199,6 +204,23 @@ a { color: var(--accent); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-name { font-size: 1.3rem; }
 .brand-tag { margin-top: 0.12rem; font-size: 0.75rem; color: var(--ink-soft); }
+
+.header-facebook {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  color: #4a276c;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.header-facebook:hover { color: #4a276c; }
+.header-facebook svg { display: block; }
+.header-facebook-label { display: none; }
 
 .page-intro { padding: 1.35rem 0 0.25rem; }
 .lede { font-size: 1.15rem; }
@@ -792,6 +814,7 @@ a.btn-ghost:hover {
 }
 
 @media (min-width: 700px) {
+  .header-facebook-label { display: inline; }
   .feature .btn,
   .intro-action .btn { width: auto; }
   .group-grid { grid-template-columns: 1fr 1fr; }
