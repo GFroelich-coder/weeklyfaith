@@ -519,20 +519,34 @@
 
     if (weekMount) {
       weekMount.replaceChildren();
-      if (!featured.length) {
+      var byDate = [];
+      var dateIndex = {};
+      featured.forEach(function (item) {
+        var key = item.week.date;
+        if (!dateIndex[key]) {
+          dateIndex[key] = { label: item.label, weeks: [] };
+          byDate.push(dateIndex[key]);
+        }
+        dateIndex[key].weeks.push(item.week);
+      });
+
+      if (!byDate.length) {
         var empty = document.createElement("p");
         empty.className = "quiet";
         empty.textContent = "The next Sunday page has not been posted yet.";
         weekMount.append(empty);
       } else {
-        featured.forEach(function (item) {
-          var week = item.week;
+        byDate.forEach(function (bucket) {
+          bucket.weeks.sort(function (a, b) {
+            return groupIndex(a.group) - groupIndex(b.group);
+          });
+          var week = bucket.weeks[0];
           var card = document.createElement("article");
           card.className = "feature accent-" + (week.accent || "violet");
 
           var kicker = document.createElement("p");
           kicker.className = "kicker";
-          kicker.textContent = item.label;
+          kicker.textContent = bucket.label;
 
           var heading = document.createElement("h3");
           heading.textContent = week.title;
@@ -567,6 +581,20 @@
             badge.textContent = week.badge;
             card.append(badge);
           }
+
+          var actions = document.createElement("div");
+          actions.className = "feature-groups";
+          bucket.weeks.forEach(function (entry) {
+            var group = groupById(entry.group);
+            if (!group || group.status !== "live" || !isSafePath(entry.path)) return;
+            var link = document.createElement("a");
+            link.className = "btn";
+            link.setAttribute("data-group", group.id);
+            link.href = hrefFromRoot(entry.path);
+            link.textContent = group.name;
+            actions.append(link);
+          });
+          if (actions.childElementCount) card.append(actions);
 
           weekMount.append(card);
         });
