@@ -64,21 +64,27 @@ body[data-accent="white"] {
 }
 
 /* Group identity. Liturgical data-accent still sets --accent for season chips and badges.
-   A new group only needs its three color tokens. Shared rules below pick up --group.
-   body[data-group="couples"] { --group: #1e5c40; --group-deep: #143d2b; --group-soft: #e5f3eb; }
-   body[data-group="kids"] { --group: #8a6232; --group-deep: #5c4218; --group-soft: #f8efdc; }
-   body[data-group="aa"] { --group: #3a4a6b; --group-deep: #24324d; --group-soft: #e7ebf4; }
+   A new group needs its three color tokens on the body and on its home-page button.
+   Shared rules below pick up --group.
+   body[data-group="couples"], .btn[data-group="couples"] { --group: #1e5c40; --group-deep: #143d2b; --group-soft: #e5f3eb; }
+   body[data-group="kids"], .btn[data-group="kids"] { --group: #8a6232; --group-deep: #5c4218; --group-soft: #f8efdc; }
+   body[data-group="aa"], .btn[data-group="aa"] { --group: #3a4a6b; --group-deep: #24324d; --group-soft: #e7ebf4; }
 */
-body[data-group="mens"] {
+body[data-group="mens"],
+.btn[data-group="mens"] {
   --group: var(--violet);
   --group-deep: var(--violet-deep);
   --group-soft: var(--violet-soft);
 }
 
-body[data-group="womens"] {
+body[data-group="womens"],
+.btn[data-group="womens"] {
   --group: var(--rosewood);
   --group-deep: var(--rosewood-deep);
   --group-soft: var(--rosewood-soft);
+}
+
+body[data-group="womens"] {
   background:
     radial-gradient(980px 420px at 50% -16%, color-mix(in srgb, var(--group) 32%, white), transparent 60%),
     var(--blush);
@@ -285,6 +291,29 @@ a { color: var(--accent); }
 .feature-readings { color: var(--ink-soft); margin: 0.3rem 0; }
 .feature-summary { margin: 0.75rem 0; }
 .feature .btn { width: 100%; margin-top: 0.35rem; }
+
+.feature .feature-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 0.85rem;
+}
+
+.feature .feature-groups .btn {
+  flex: 1 1 calc(50% - 6px);
+  width: auto;
+  min-width: 0;
+  max-width: 16rem;
+  margin-top: 0;
+  padding-inline: 0.55rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+a.btn[data-group],
+a.btn[data-group]:hover {
+  background: var(--group);
+}
 
 .group-grid { display: grid; gap: 0.75rem; }
 
