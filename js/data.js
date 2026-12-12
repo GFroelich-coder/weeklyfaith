@@ -64,6 +64,21 @@ window.WEEKLY_FAITH = {
       readings: "2 Samuel 7 · Psalm 89 · Romans 16 · Luke 1"
     },
     {
+      id: "2026-12-25-mens",
+      group: "mens",
+      date: "2026-12-25",
+      path: "mens/2026-12-25/index.html",
+      title: "Christmas",
+      sunday: "The Nativity of the Lord",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      traditionalName: "Christmas",
+      badge: "Holy Day of Obligation",
+      summary: "Mass during the Day. A messenger announces peace, the psalm says the whole earth has seen God's saving power, and John says the Word became flesh.",
+      readings: "Isaiah 52 · Psalm 98 · Hebrews 1 · John 1"
+    },
+    {
       id: "2026-12-27-mens",
       group: "mens",
       date: "2026-12-27",
@@ -105,6 +120,21 @@ window.WEEKLY_FAITH = {
       accent: "violet",
       summary: "God promises David a lasting house. Mary hears the angel and gives her yes.",
       readings: "2 Samuel 7 · Psalm 89 · Romans 16 · Luke 1"
+    },
+    {
+      id: "2026-12-25-womens",
+      group: "womens",
+      date: "2026-12-25",
+      path: "womens/2026-12-25/index.html",
+      title: "Christmas",
+      sunday: "The Nativity of the Lord",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      traditionalName: "Christmas",
+      badge: "Holy Day of Obligation",
+      summary: "Mass during the Day. A messenger announces peace, the psalm says the whole earth has seen God's saving power, and John says the Word became flesh.",
+      readings: "Isaiah 52 · Psalm 98 · Hebrews 1 · John 1"
     }
   ]
 };
