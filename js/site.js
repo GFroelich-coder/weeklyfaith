@@ -125,15 +125,21 @@
     });
   }
 
-  function featuredWeeks(weeks, sundayIso) {
-    var onSunday = weeks.filter(function (week) { return week.date === sundayIso; });
-    if (onSunday.length) {
-      return onSunday
-        .slice()
-        .sort(function (a, b) { return groupIndex(a.group) - groupIndex(b.group); })
-        .map(function (week) { return { week: week, label: "This Sunday" }; });
-    }
+  function isSundayISO(iso) {
+    return parseISODate(iso).getDay() === 0;
+  }
 
+  function pageLabel(week, todayIso, sundayIso) {
+    if (week.date === sundayIso) return "This Sunday";
+    if (week.date === todayIso) return "Today";
+    if (week.date > todayIso) return "Coming up";
+    return "Latest page";
+  }
+
+  /* One card per group. Prefer a page for today, then the coming Sunday,
+     then the next date still ahead, then the latest page already past.
+     A feast on a weekday is not dropped just because another group has the Sunday. */
+  function featuredWeeks(weeks, sundayIso, todayIso) {
     var byGroup = {};
     weeks.forEach(function (week) {
       if (!byGroup[week.group]) byGroup[week.group] = [];
@@ -147,14 +153,19 @@
         if (a.date > b.date) return 1;
         return 0;
       });
+      var todayPage = null;
+      var sundayPage = null;
       var future = null;
       var past = null;
       list.forEach(function (week) {
-        if (week.date > sundayIso && !future) future = week;
-        if (week.date < sundayIso) past = week;
+        if (week.date === todayIso) todayPage = week;
+        if (week.date === sundayIso) sundayPage = week;
+        if (week.date > todayIso && !future) future = week;
+        if (week.date < todayIso) past = week;
       });
-      if (future) picks.push({ week: future, label: "Coming up" });
-      else if (past) picks.push({ week: past, label: "Latest page" });
+      var chosen = todayPage || sundayPage || future || past;
+      if (!chosen) return;
+      picks.push({ week: chosen, label: pageLabel(chosen, todayIso, sundayIso) });
     });
 
     picks.sort(function (a, b) { return groupIndex(a.week.group) - groupIndex(b.week.group); });
@@ -290,7 +301,9 @@
     mount.append(weekLinkList(weeks));
   }
 
-  /* Current Sunday, then only the next two published weeks, then history. */
+  /* Coming Sunday stays the featured page. Upcoming keeps the next two Sundays
+     and any feast that falls on a weekday before that second Sunday, including
+     a holy day still ahead that sits between today and the featured Sunday. */
   function renderFeaturedWeek() {
     var mount = document.querySelector("[data-mount='featured-week']");
     if (!mount) return;
@@ -307,9 +320,17 @@
     var featured = null;
     var i;
     for (i = 0; i < weeks.length; i++) {
-      if (weeks[i].date === currentIso) {
+      if (weeks[i].date === todayIso) {
         featured = weeks[i];
         break;
+      }
+    }
+    if (!featured) {
+      for (i = 0; i < weeks.length; i++) {
+        if (weeks[i].date === currentIso) {
+          featured = weeks[i];
+          break;
+        }
       }
     }
     if (!featured) {
@@ -333,9 +354,7 @@
       return;
     }
 
-    var label = "This Sunday";
-    if (featured.date > currentIso) label = "Coming up";
-    else if (featured.date < currentIso) label = "Latest page";
+    var label = pageLabel(featured, todayIso, currentIso);
     if (heading) heading.textContent = label;
 
     var card = document.createElement("article");
@@ -366,6 +385,12 @@
       readings.textContent = featured.readings;
       card.append(readings);
     }
+    if (featured.badge) {
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = featured.badge;
+      card.append(badge);
+    }
     var link = document.createElement("a");
     link.className = "btn";
     link.href = hrefFromRoot(featured.path);
@@ -373,20 +398,25 @@
     card.append(link);
     mount.append(card);
 
-    var later = [];
-    var earlier = [];
+    var upcoming = [];
+    var past = [];
+    var sundayCount = 0;
     weeks.forEach(function (week) {
       if (week.id === featured.id) return;
-      if (week.date > featured.date) later.push(week);
-      else earlier.push(week);
+      if (week.date < todayIso) {
+        past.push(week);
+        return;
+      }
+      if (sundayCount >= 2) return;
+      upcoming.push(week);
+      if (isSundayISO(week.date)) sundayCount++;
     });
-    later.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    earlier.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    past.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
 
     var upcomingMount = document.querySelector("[data-mount='upcoming-weeks']");
-    if (upcomingMount) renderWeekLinks(upcomingMount, later.slice(0, 2), "No later weeks are posted yet.");
+    if (upcomingMount) renderWeekLinks(upcomingMount, upcoming, "No later weeks are posted yet.");
     var pastMount = document.querySelector("[data-mount='past-weeks']");
-    if (pastMount) renderWeekLinks(pastMount, earlier.slice(0, 3), "No earlier weeks yet.");
+    if (pastMount) renderWeekLinks(pastMount, past.slice(0, 3), "No earlier weeks yet.");
   }
 
   function renderHolyDays() {
@@ -476,8 +506,9 @@
 
     var weeks = weeksToShow();
     var groups = groupsToShow();
-    var sundayIso = toISO(comingSunday(new Date()));
-    var featured = featuredWeeks(weeks, sundayIso);
+    var todayIso = chicagoTodayISO();
+    var sundayIso = comingSundayISO(todayIso);
+    var featured = featuredWeeks(weeks, sundayIso, todayIso);
     var highlighted = {};
     featured.forEach(function (item) { highlighted[item.week.id] = true; });
 
@@ -529,6 +560,12 @@
             readings.className = "feature-readings";
             readings.textContent = week.readings;
             card.append(readings);
+          }
+          if (week.badge) {
+            var badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = week.badge;
+            card.append(badge);
           }
 
           weekMount.append(card);
