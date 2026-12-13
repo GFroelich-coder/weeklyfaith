@@ -220,12 +220,18 @@ a { color: var(--accent); }
   background: color-mix(in srgb, var(--parchment) 88%, white);
 }
 
-.header-inner { display: flex; align-items: center; }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
 
 .brand {
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  min-width: 0;
   min-height: 48px;
   color: var(--ink);
   text-decoration: none;
@@ -235,9 +241,29 @@ a { color: var(--accent); }
 
 .mark { width: 40px; height: 40px; flex: none; }
 
-.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
 .brand-name { font-size: 1.3rem; }
 .brand-tag { margin-top: 0.12rem; font-size: 0.75rem; color: var(--ink-soft); }
+
+.header-facebook {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.2rem 0;
+  color: var(--group, var(--accent));
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-facebook:hover,
+.header-facebook:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 
 .page-intro { padding: 1.35rem 0 0.25rem; }
 .lede { font-size: 1.15rem; }
