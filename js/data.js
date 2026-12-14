@@ -93,6 +93,33 @@ window.WEEKLY_FAITH = {
       readings: "Sirach 3 · Psalm 128 · Colossians 3 · Luke 2"
     },
     {
+      id: "2027-01-01-mens",
+      group: "mens",
+      date: "2027-01-01",
+      path: "mens/2027-01-01/index.html",
+      title: "Mary, Mother of God",
+      sunday: "Mary, the Holy Mother of God",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      badge: "Holy Day of Obligation",
+      summary: "On the octave of Christmas, the priestly blessing asks for peace, Paul says the Son was born of a woman, and the child receives the name Jesus.",
+      readings: "Numbers 6 · Psalm 67 · Galatians 4 · Luke 2"
+    },
+    {
+      id: "2027-01-03-mens",
+      group: "mens",
+      date: "2027-01-03",
+      path: "mens/2027-01-03/index.html",
+      title: "The Epiphany",
+      sunday: "The Epiphany of the Lord",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      summary: "Nations come to the light. The magi find the child with Mary his mother and offer their gifts.",
+      readings: "Isaiah 60 · Psalm 72 · Ephesians 3 · Matthew 2"
+    },
+    {
       id: "2026-12-13-womens",
       group: "womens",
       date: "2026-12-13",
@@ -135,6 +162,47 @@ window.WEEKLY_FAITH = {
       badge: "Holy Day of Obligation",
       summary: "Mass during the Day. A messenger announces peace, the psalm says the whole earth has seen God's saving power, and John says the Word became flesh.",
       readings: "Isaiah 52 · Psalm 98 · Hebrews 1 · John 1"
+    },
+    {
+      id: "2026-12-27-womens",
+      group: "womens",
+      date: "2026-12-27",
+      path: "womens/2026-12-27/index.html",
+      title: "The Holy Family",
+      sunday: "The Holy Family of Jesus, Mary and Joseph",
+      lectionaryYear: "B",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      summary: "The feast holds up the household of Jesus, Mary, and Joseph, and calls a Christian home a domestic church.",
+      readings: "Sirach 3 · Psalm 128 · Colossians 3 · Luke 2"
+    },
+    {
+      id: "2027-01-01-womens",
+      group: "womens",
+      date: "2027-01-01",
+      path: "womens/2027-01-01/index.html",
+      title: "Mary, Mother of God",
+      sunday: "Mary, the Holy Mother of God",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      badge: "Holy Day of Obligation",
+      summary: "On the octave of Christmas, the priestly blessing asks for peace, Paul says the Son was born of a woman, and Mary ponders the name of Jesus.",
+      readings: "Numbers 6 · Psalm 67 · Galatians 4 · Luke 2"
+    },
+    {
+      id: "2027-01-03-womens",
+      group: "womens",
+      date: "2027-01-03",
+      path: "womens/2027-01-03/index.html",
+      title: "The Epiphany",
+      sunday: "The Epiphany of the Lord",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      summary: "Nations come to the light. The magi find the child with Mary his mother and offer their gifts.",
+      readings: "Isaiah 60 · Psalm 72 · Ephesians 3 · Matthew 2"
     }
   ]
 };
