@@ -31,6 +31,22 @@ window.WEEKLY_FAITH = {
       status: "live",
       description: "A weekly study for women: the Sunday readings in plain words, talking points for home, prayer, and work, and a short trivia game.",
       landing: "womens/index.html"
+    },
+    {
+      id: "young-adults",
+      name: "Young Adults",
+      slug: "young-adults",
+      status: "live",
+      description: "A weekly study for ages 15–25, in high school, college, or the first years of adult life: the Sunday readings in plain words, real joys and struggles, and a short trivia game.",
+      landing: "young-adults/index.html"
+    },
+    {
+      id: "couples",
+      name: "Couples",
+      slug: "couples",
+      status: "live",
+      description: "A weekly study for couples young and old: the Sunday readings in plain words, the life of a shared home, and a short trivia game.",
+      landing: "couples/index.html"
     }
   ],
   weeks: [
@@ -202,6 +218,88 @@ window.WEEKLY_FAITH = {
       seasonLabel: "Christmas",
       accent: "gold",
       summary: "Nations come to the light. The magi find the child with Mary his mother and offer their gifts.",
+      readings: "Isaiah 60 · Psalm 72 · Ephesians 3 · Matthew 2"
+    },
+    {
+      id: "2026-12-27-young-adults",
+      group: "young-adults",
+      date: "2026-12-27",
+      path: "young-adults/2026-12-27/index.html",
+      title: "The Holy Family",
+      sunday: "The Holy Family of Jesus, Mary and Joseph",
+      lectionaryYear: "B",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      summary: "The feast holds up the household of Jesus, Mary, and Joseph.",
+      readings: "Sirach 3 · Psalm 128 · Colossians 3 · Luke 2"
+    },
+    {
+      id: "2027-01-01-young-adults",
+      group: "young-adults",
+      date: "2027-01-01",
+      path: "young-adults/2027-01-01/index.html",
+      title: "Mary, Mother of God",
+      sunday: "Mary, the Holy Mother of God",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      badge: "Holy Day of Obligation",
+      summary: "On the octave of Christmas, Mary ponders the name of Jesus.",
+      readings: "Numbers 6 · Psalm 67 · Galatians 4 · Luke 2"
+    },
+    {
+      id: "2027-01-03-young-adults",
+      group: "young-adults",
+      date: "2027-01-03",
+      path: "young-adults/2027-01-03/index.html",
+      title: "The Epiphany",
+      sunday: "The Epiphany of the Lord",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      summary: "The magi find the child with Mary his mother and offer their gifts.",
+      readings: "Isaiah 60 · Psalm 72 · Ephesians 3 · Matthew 2"
+    },
+    {
+      id: "2026-12-27-couples",
+      group: "couples",
+      date: "2026-12-27",
+      path: "couples/2026-12-27/index.html",
+      title: "The Holy Family",
+      sunday: "The Holy Family of Jesus, Mary and Joseph",
+      lectionaryYear: "B",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      summary: "The feast holds up the household of Jesus, Mary, and Joseph.",
+      readings: "Sirach 3 · Psalm 128 · Colossians 3 · Luke 2"
+    },
+    {
+      id: "2027-01-01-couples",
+      group: "couples",
+      date: "2027-01-01",
+      path: "couples/2027-01-01/index.html",
+      title: "Mary, Mother of God",
+      sunday: "Mary, the Holy Mother of God",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      badge: "Holy Day of Obligation",
+      summary: "On the octave of Christmas, Mary ponders the name of Jesus.",
+      readings: "Numbers 6 · Psalm 67 · Galatians 4 · Luke 2"
+    },
+    {
+      id: "2027-01-03-couples",
+      group: "couples",
+      date: "2027-01-03",
+      path: "couples/2027-01-03/index.html",
+      title: "The Epiphany",
+      sunday: "The Epiphany of the Lord",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      summary: "The magi find the child with Mary his mother and offer their gifts.",
       readings: "Isaiah 60 · Psalm 72 · Ephesians 3 · Matthew 2"
     }
   ]
