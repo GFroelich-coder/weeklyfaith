@@ -120,6 +120,20 @@ window.WEEKLY_FAITH = {
       readings: "Isaiah 60 · Psalm 72 · Ephesians 3 · Matthew 2"
     },
     {
+      id: "2027-01-10-mens",
+      group: "mens",
+      date: "2027-01-10",
+      path: "mens/2027-01-10/index.html",
+      title: "The Baptism of the Lord",
+      sunday: "The Baptism of the Lord",
+      lectionaryYear: "B",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      summary: "Jesus is baptized in the Jordan. The Spirit descends, and the Father calls him the beloved Son.",
+      readings: "Isaiah 42 · Psalm 29 · Acts 10 · Mark 1"
+    },
+    {
       id: "2026-12-13-womens",
       group: "womens",
       date: "2026-12-13",
@@ -203,6 +217,20 @@ window.WEEKLY_FAITH = {
       accent: "gold",
       summary: "Nations come to the light. The magi find the child with Mary his mother and offer their gifts.",
       readings: "Isaiah 60 · Psalm 72 · Ephesians 3 · Matthew 2"
+    },
+    {
+      id: "2027-01-10-womens",
+      group: "womens",
+      date: "2027-01-10",
+      path: "womens/2027-01-10/index.html",
+      title: "The Baptism of the Lord",
+      sunday: "The Baptism of the Lord",
+      lectionaryYear: "B",
+      season: "christmas",
+      seasonLabel: "Christmas",
+      accent: "gold",
+      summary: "Jesus is baptized in the Jordan. The Spirit descends, and the Father calls him the beloved Son.",
+      readings: "Isaiah 42 · Psalm 29 · Acts 10 · Mark 1"
     }
   ]
 };
