@@ -530,6 +530,21 @@
         dateIndex[key].weeks.push(item.week);
       });
 
+      /* A date card lists every live group that has a page for that date,
+         even when another group's featured page is a different day. */
+      byDate.forEach(function (bucket) {
+        var date = bucket.weeks[0] && bucket.weeks[0].date;
+        var seen = {};
+        bucket.weeks.forEach(function (week) { seen[week.group] = true; });
+        weeks.forEach(function (week) {
+          if (!date || week.date !== date || seen[week.group]) return;
+          var group = groupById(week.group);
+          if (!group || group.status !== "live" || !isSafePath(week.path)) return;
+          bucket.weeks.push(week);
+          seen[week.group] = true;
+        });
+      });
+
       if (!byDate.length) {
         var empty = document.createElement("p");
         empty.className = "quiet";
