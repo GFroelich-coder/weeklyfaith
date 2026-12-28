@@ -66,8 +66,7 @@ window.WEEKLY_FAITH_HOLY_DAYS = {
       date: "2027-01-01",
       title: "Mary, the Holy Mother of God",
       note: "Solemnity, octave day of Christmas",
-      obligation: true,
-      extra: "Under the USCCB norm, the obligation is lifted only when January 1 falls on a Saturday or Monday. In 2027 it falls on a Friday, so it remains a Holy Day of Obligation."
+      obligation: true
     },
     {
       date: "2027-01-03",

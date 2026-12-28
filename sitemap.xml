@@ -34,7 +34,11 @@
   </url>
   <url>
     <loc>https://weeklyfaith.org/mens/2027-01-10/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://weeklyfaith.org/mens/2027-01-17/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://weeklyfaith.org/womens/</loc>
@@ -66,11 +70,15 @@
   </url>
   <url>
     <loc>https://weeklyfaith.org/womens/2027-01-10/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://weeklyfaith.org/womens/2027-01-17/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://weeklyfaith.org/week/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://weeklyfaith.org/week/2026-12-27/</loc>
@@ -83,6 +91,14 @@
   <url>
     <loc>https://weeklyfaith.org/week/2027-01-03/</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://weeklyfaith.org/week/2027-01-10/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://weeklyfaith.org/week/2027-01-17/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://weeklyfaith.org/young-adults/</loc>
@@ -105,6 +121,14 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
+    <loc>https://weeklyfaith.org/young-adults/2027-01-10/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://weeklyfaith.org/young-adults/2027-01-17/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://weeklyfaith.org/couples/2026-12-27/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
@@ -115,5 +139,13 @@
   <url>
     <loc>https://weeklyfaith.org/couples/2027-01-03/</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://weeklyfaith.org/couples/2027-01-10/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://weeklyfaith.org/couples/2027-01-17/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
