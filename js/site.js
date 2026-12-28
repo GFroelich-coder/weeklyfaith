@@ -1,9 +1,8 @@
-/* Home page and group landing pages, filled from js/data.js. */
+/* Home page, group landing pages, and the shared /week/ hub. */
 (function () {
   "use strict";
 
   var data = window.WEEKLY_FAITH;
-  if (!data) return;
 
   var CHURCH_KEY = "weeklyfaith.church";
 
@@ -493,7 +492,85 @@
     });
   }
 
+  /* Shared /week/ hub: coming Sunday at the top, today's feast too when it
+     is listed, later dates under Upcoming, and earlier dates in Past weeks. */
+  function renderWeekHub() {
+    var root = document.querySelector("[data-week-hub]");
+    if (!root) return;
+
+    var nodes = root.querySelectorAll("li[data-date]");
+    var items = [];
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      var date = nodes[i].getAttribute("data-date");
+      if (!date) continue;
+      items.push({ date: date, node: nodes[i] });
+    }
+    if (!items.length) return;
+
+    items.sort(function (a, b) {
+      if (a.date < b.date) return -1;
+      if (a.date > b.date) return 1;
+      return 0;
+    });
+
+    var todayIso = chicagoTodayISO();
+    var sundayIso = comingSundayISO(todayIso);
+    var byDate = {};
+    items.forEach(function (item) { byDate[item.date] = item; });
+
+    var featured = [];
+    if (byDate[todayIso]) featured.push(byDate[todayIso]);
+    if (sundayIso !== todayIso && byDate[sundayIso]) featured.push(byDate[sundayIso]);
+    if (!featured.length) {
+      for (i = 0; i < items.length; i++) {
+        if (items[i].date >= todayIso) {
+          featured.push(items[i]);
+          break;
+        }
+      }
+    }
+    if (!featured.length) featured.push(items[items.length - 1]);
+
+    var featuredDates = {};
+    featured.forEach(function (item) { featuredDates[item.date] = true; });
+
+    var upcoming = items.filter(function (item) {
+      return item.date >= todayIso && !featuredDates[item.date];
+    });
+    var past = items.filter(function (item) {
+      return item.date < todayIso;
+    }).sort(function (a, b) {
+      if (a.date < b.date) return 1;
+      if (a.date > b.date) return -1;
+      return 0;
+    });
+
+    function fill(list, chosen) {
+      if (!list) return;
+      list.replaceChildren();
+      chosen.forEach(function (item) { list.append(item.node); });
+    }
+
+    fill(root.querySelector("[data-mount='week-hub-featured']"), featured);
+    fill(root.querySelector("[data-mount='week-hub-upcoming']"), upcoming);
+    fill(root.querySelector("[data-mount='week-hub-past']"), past);
+
+    var upcomingBlock = root.querySelector("[data-week-hub-upcoming]");
+    if (upcomingBlock) upcomingBlock.hidden = !upcoming.length;
+    var pastBlock = root.querySelector("[data-week-hub-past]");
+    if (pastBlock) pastBlock.hidden = !past.length;
+
+    var heading = root.querySelector("[data-week-hub-heading]");
+    if (heading) {
+      if (featured.length === 1 && featured[0].date === sundayIso) heading.textContent = "This Sunday";
+      else if (featured.length === 1 && featured[0].date === todayIso) heading.textContent = "Today";
+      else heading.textContent = "This week";
+    }
+  }
+
   function renderHome() {
+    if (!data) return;
     var weekMount = document.querySelector("[data-mount='this-week']");
     var groupMount = document.querySelector("[data-mount='groups']");
     var archiveMount = document.querySelector("[data-mount='archive']");
@@ -702,4 +779,5 @@
   }
 
   renderHome();
+  renderWeekHub();
 })();

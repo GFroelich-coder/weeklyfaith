@@ -29,14 +29,30 @@
       <h1>This week, together.</h1>
       <p class="lede">One link for each Sunday or feast. Open the week, then choose Men's Group, Women's Group, Young Adults, or Couples.</p>
     </div>
-    <ul class="archive-list">
-        <li><a href="2026-12-27/index.html"><span class="archive-date">Sunday, December 27, 2026</span><span class="archive-title">The Holy Family of Jesus, Mary and Joseph</span></a></li>
-        <li><a href="2027-01-01/index.html"><span class="archive-date">Friday, January 1, 2027</span><span class="archive-title">Mary, the Holy Mother of God</span></a></li>
-        <li><a href="2027-01-03/index.html"><span class="archive-date">Sunday, January 3, 2027</span><span class="archive-title">The Epiphany of the Lord</span></a></li>
-        <li><a href="2027-01-10/index.html"><span class="archive-date">Sunday, January 10, 2027</span><span class="archive-title">The Baptism of the Lord</span></a></li>
-        <li><a href="2027-01-17/index.html"><span class="archive-date">Sunday, January 17, 2027</span><span class="archive-title">Second Sunday in Ordinary Time</span></a></li>
-    </ul>
+    <div data-week-hub>
+      <section class="block" aria-labelledby="week-hub-heading">
+        <h2 id="week-hub-heading" data-week-hub-heading>This Sunday</h2>
+        <ul class="archive-list" data-mount="week-hub-featured">
+          <li data-date="2027-01-03"><a href="2027-01-03/index.html"><span class="archive-date">Sunday, January 3, 2027</span><span class="archive-title">The Epiphany of the Lord</span></a></li>
+        </ul>
+      </section>
+      <section class="block" data-week-hub-upcoming aria-labelledby="upcoming-heading">
+        <h2 id="upcoming-heading">Upcoming</h2>
+        <ul class="archive-list" data-mount="week-hub-upcoming">
+          <li data-date="2027-01-01"><a href="2027-01-01/index.html"><span class="archive-date">Friday, January 1, 2027</span><span class="archive-title">Mary, the Holy Mother of God</span></a></li>
+          <li data-date="2027-01-10"><a href="2027-01-10/index.html"><span class="archive-date">Sunday, January 10, 2027</span><span class="archive-title">The Baptism of the Lord</span></a></li>
+          <li data-date="2027-01-17"><a href="2027-01-17/index.html"><span class="archive-date">Sunday, January 17, 2027</span><span class="archive-title">Second Sunday in Ordinary Time</span></a></li>
+        </ul>
+      </section>
+      <details class="block" data-week-hub-past>
+        <summary>Past weeks</summary>
+        <ul class="archive-list" data-mount="week-hub-past">
+          <li data-date="2026-12-27"><a href="2026-12-27/index.html"><span class="archive-date">Sunday, December 27, 2026</span><span class="archive-title">The Holy Family of Jesus, Mary and Joseph</span></a></li>
+        </ul>
+      </details>
+    </div>
   </main>
   <footer class="site-footer"><div class="wrap"><p class="copyright">© 2026 weeklyfaith.org</p></div></footer>
+  <script src="../js/site.js?v=4"></script>
 </body>
 </html>
