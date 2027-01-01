@@ -27,10 +27,16 @@
     if (control) control.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
+  function setMenuLabel(control, open) {
+    if (control) control.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
   function syncMenu() {
     var open = !!(menu && menu.open);
     setExpanded(btn, open);
     setExpanded(menuSummary, open);
+    setMenuLabel(btn, open);
+    setMenuLabel(menuSummary, open);
   }
 
   function syncGroups() {
